@@ -22,6 +22,5 @@ namespace WEB_453502_ARESHCHANKA.Domain.Models
                 Successfull = false,
                 Data = data
             };
-        }
     }
 }
