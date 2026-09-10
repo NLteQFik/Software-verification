@@ -1,0 +1,77 @@
+﻿@model ListModel<Book>
+
+@{
+    var request = ViewContext.HttpContext.Request;
+    string? category = request.Query["category"].ToString();
+    if (string.IsNullOrEmpty(category)) category = null;
+
+    int currentPage = Model.CurrentPage;
+    int totalPages = Model.TotalPages;
+
+    const int windowSize = 3;
+    int startPage = Math.Max(1, currentPage - 1);
+    int endPage = Math.Min(totalPages, startPage + windowSize - 1);
+
+    if (endPage - startPage + 1 < windowSize)
+    {
+        startPage = Math.Max(1, endPage - windowSize + 1);
+    }
+
+    int prev = currentPage > 1 ? currentPage - 1 : 1;
+    int next = currentPage < totalPages ? currentPage + 1 : totalPages;
+}
+
+@if (totalPages > 1)
+{
+    <nav aria-label="Навигация по страницам" class="mt-4">
+        <ul class="pagination justify-content-center">
+
+            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                <a class="page-link"
+                   asp-controller="Book"
+                   asp-action="Index"
+                   asp-route-category="@category"
+                   asp-route-pageNo="@prev">
+                    &laquo; Предыдущая
+                </a>
+            </li>
+
+            @if (startPage > 1)
+            {
+                <li class="page-item disabled">
+                    <span class="page-link">…</span>
+                </li>
+            }
+
+            @for (int i = startPage; i <= endPage; i++)
+            {
+                <li class="page-item @(i == currentPage ? "active" : "")">
+                    <a class="page-link"
+                       asp-controller="Book"
+                       asp-action="Index"
+                       asp-route-category="@category"
+                       asp-route-pageNo="@i">
+                        @i
+                    </a>
+                </li>
+            }
+
+            @if (endPage < totalPages)
+            {
+                <li class="page-item disabled">
+                    <span class="page-link">…</span>
+                </li>
+            }
+
+            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                <a class="page-link"
+                   asp-controller="Book"
+                   asp-action="Index"
+                   asp-route-category="@category"
+                   asp-route-pageNo="@next">
+                    Следующая &raquo;
+                </a>
+            </li>
+        </ul>
+    </nav>
+}

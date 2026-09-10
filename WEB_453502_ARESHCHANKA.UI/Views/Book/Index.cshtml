@@ -1,121 +1,27 @@
 ﻿@model ListModel<Book>
+
 @{
-    Layout = null;
-
-    var request = ViewContext.HttpContext.Request;
-    string? category = request.Query["category"].ToString();
-    if (string.IsNullOrEmpty(category)) category = null;
-
-    int prev = Model.CurrentPage == 1 ? 1 : Model.CurrentPage - 1;
-    int next = Model.CurrentPage == Model.TotalPages ? Model.TotalPages : Model.CurrentPage + 1;
+    ViewBag.Title = "Каталог книг";
 }
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>Каталог книг</title>
-    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="/css/site.css" asp-append-version="true" />
-</head>
-<body>
-    <div class="container mt-4">
-        <h1>Каталог книг</h1>
-        <p>Текущая категория: <strong>@ViewBag.CurrentCategory</strong></p>
+<h1>Каталог книг</h1>
 
-        @if (Model?.Items != null && Model.Items.Any())
+<partial name="_CategoryFilterPartial" />
+
+@if (Model?.Items?.Any() == true)
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var book in Model.Items)
         {
-            <div class="row row-cols-1 row-cols-md-3 g-4">
-                @foreach (var book in Model.Items)
-                {
-                    <div class="col">
-                        <div class="card h-100">
-                            @if (!string.IsNullOrEmpty(book.Image))
-                            {
-                                <img src="@book.Image" class="card-img-top" alt="@book.Name" style="height: 250px; object-fit: cover;">
-                            }
-                            else
-                            {
-                                <img src="/Images/no-image.png" class="card-img-top" alt="Нет изображения" style="height: 250px; object-fit: cover;">
-                            }
-                            <div class="card-body">
-                                <h5 class="card-title">@book.Name</h5>
-                                <p class="card-text"><strong>Автор:</strong> @book.Author</p>
-                                <p class="card-text">@book.Description</p>
-                                <p class="card-text"><strong>Цена:</strong> @book.Price.ToString("C")</p>
-                            </div>
-                            <div class="card-footer">
-                                @{
-                                    var returnUrl = request.Path + request.QueryString.ToUriComponent();
-                                }
-                                <a asp-controller="Cart"
-                                   asp-action="Add"
-                                   asp-route-id="@book.Id"
-                                   asp-route-returnurl="@returnUrl"
-                                   class="btn btn-primary">
-                                    <i class="bi bi-cart-plus"></i> В корзину
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                }
-            </div>
-
-            <!-- ====== БЛОК ПАГИНАЦИИ ====== -->
-            @if (Model.TotalPages > 1)
-            {
-                <nav aria-label="Навигация по страницам" class="mt-4">
-                    <ul class="pagination justify-content-center">
-                        <!-- Кнопка "Предыдущая" -->
-                        <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
-                            <a class="page-link"
-                               asp-controller="Book"
-                               asp-action="Index"
-                               asp-route-category="@category"
-                               asp-route-pageNo="@prev">
-                                &laquo; Предыдущая
-                            </a>
-                        </li>
-
-                        <!-- Номера страниц -->
-                        @for (int i = 1; i <= Model.TotalPages; i++)
-                        {
-                            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
-                                <a class="page-link"
-                                   asp-controller="Book"
-                                   asp-action="Index"
-                                   asp-route-category="@category"
-                                   asp-route-pageNo="@i">
-                                    @i
-                                </a>
-                            </li>
-                        }
-
-                        <!-- Кнопка "Следующая" -->
-                        <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
-                            <a class="page-link"
-                               asp-controller="Book"
-                               asp-action="Index"
-                               asp-route-category="@category"
-                               asp-route-pageNo="@next">
-                                Следующая &raquo;
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
-            }
-            <!-- ====== КОНЕЦ БЛОКА ПАГИНАЦИИ ====== -->
-        }
-        else
-        {
-            <div class="alert alert-warning" role="alert">
-                Книги не найдены.
-            </div>
+            <partial name="_BookCardPartial" model="book" />
         }
     </div>
 
-    <script src="/lib/jquery/dist/jquery.min.js"></script>
-    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    <partial name="_PaginationPartial" model="Model" />
+}
+else
+{
+    <div class="alert alert-warning" role="alert">
+        Книги не найдены.
+    </div>
+}

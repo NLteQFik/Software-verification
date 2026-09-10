@@ -17,7 +17,6 @@ namespace WEB_453502_ARESHCHANKA.UI.Controllers
         public async Task<IActionResult> Index(string? category, int pageNo = 1)
         {
             var bookResponse = await _bookService.GetBookListAsync(category, pageNo);
-
             if (!bookResponse.Successfull)
             {
                 return View(new ListModel<Book>());
