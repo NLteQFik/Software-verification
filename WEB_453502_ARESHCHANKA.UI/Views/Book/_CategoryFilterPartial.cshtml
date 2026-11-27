@@ -1,5 +1,5 @@
 ﻿@{
-    var categories = ViewBag.Categories as List<WEB_453502_ARESHCHANKA.Domain.Entities.Category>;
+    var categories = ViewBag.Categories as List<Category>;
     var currentCategory = ViewBag.CurrentCategory as string ?? "Все книги";
 }
 
@@ -9,7 +9,7 @@
     </button>
     <ul class="dropdown-menu">
         <li>
-            <a class="dropdown-item" asp-controller="Book" asp-action="Index" asp-route-category="@null">Все книги</a>
+            <a class="dropdown-item" asp-route="catalog">Все книги</a>
         </li>
         @if (categories != null)
         {
@@ -17,8 +17,7 @@
             {
                 <li>
                     <a class="dropdown-item"
-                       asp-controller="Book"
-                       asp-action="Index"
+                       asp-route="catalog"
                        asp-route-category="@cat.NormalizedName">
                         @cat.Name
                     </a>

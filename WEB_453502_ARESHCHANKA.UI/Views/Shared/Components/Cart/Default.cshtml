@@ -1,5 +1,57 @@
-﻿<a asp-controller="Cart"
-   asp-action="Index"
-   class="navbar-text ms-auto">
-    00,0 руб <i class="bi bi-cart"></i> (0)
-</a>
+﻿@model Cart
+
+@{
+    var request = ViewContext.HttpContext.Request;
+    var returnUrl = request.Path + request.QueryString.ToUriComponent();
+}
+
+<div class="dropdown ms-auto">
+    <button class="btn btn-light dropdown-toggle"
+            type="button"
+            id="cartDropdown"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+        @Model.TotalPrice.ToString("C") <i class="bi bi-cart"></i> (@Model.Count)
+    </button>
+
+    <ul class="dropdown-menu dropdown-menu-end shadow border-0 bg-light"
+        aria-labelledby="cartDropdown">
+        @if (Model.CartItems.Any())
+        {
+            @foreach (var item in Model.CartItems.Values)
+            {
+                <li>
+                    <div class="dropdown-item-text d-flex justify-content-between align-items-center gap-3">
+                        <span>
+                            @item.Item.Name
+                            <span class="text-muted">x @item.Count</span>
+                        </span>
+                        <span>@((item.Item.Price * item.Count).ToString("C"))</span>
+                        <a asp-route="cart-remove"
+                           asp-route-id="@item.Item.Id"
+                           asp-route-returnurl="@returnUrl"
+                           class="btn btn-sm btn-outline-danger"
+                           title="Удалить">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </div>
+                </li>
+            }
+
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+                <a asp-route="cart-clear"
+                   asp-route-returnurl="@returnUrl"
+                   class="dropdown-item text-danger">
+                    <i class="bi bi-x-circle"></i> Очистить корзину
+                </a>
+            </li>
+        }
+        else
+        {
+            <li>
+                <span class="dropdown-item-text text-muted">Корзина пуста</span>
+            </li>
+        }
+    </ul>
+</div>

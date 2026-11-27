@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using WEB_453502_ARESHCHANKA.UI.Extensions;
 using WEB_453502_ARESHCHANKA.UI.Services.CategoryService;
 
 namespace WEB_453502_ARESHCHANKA.UI.Controllers
@@ -14,15 +15,28 @@ namespace WEB_453502_ARESHCHANKA.UI.Controllers
             _categoryService = categoryService;
         }
 
+        [HttpGet("Catalog/{category?}", Name = "catalog")]
         public async Task<IActionResult> Index(string? category, int pageNo = 1)
         {
             var bookResponse = await _bookService.GetBookListAsync(category, pageNo);
+
+            ViewBag.CurrentCategoryNormalizedName = category;
+
             if (!bookResponse.Successfull)
             {
-                return View(new ListModel<Book>());
+                var emptyModel = new ListModel<Book>();
+
+                return Request.IsAjaxRequest()
+                    ? PartialView("_ListPartial", emptyModel)
+                    : View(emptyModel);
             }
 
             var listModel = bookResponse.Data ?? new ListModel<Book>();
+
+            if (Request.IsAjaxRequest())
+            {
+                return PartialView("_ListPartial", listModel);
+            }
 
             var categoryResponse = await _categoryService.GetCategoryListAsync();
             if (categoryResponse.Successfull)
@@ -39,8 +53,6 @@ namespace WEB_453502_ARESHCHANKA.UI.Controllers
             {
                 ViewBag.CurrentCategory = "Все книги";
             }
-
-            ViewBag.CurrentCategoryNormalizedName = category;
 
             return View(listModel);
         }

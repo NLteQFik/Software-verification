@@ -15,8 +15,7 @@
             asp-action="Index">Лб1</a>
 
     <a class="nav-item nav-link @(controller == "book" ? "active" : "")" 
-            asp-controller="Book" 
-            asp-action="Index">Каталог</a> <!-- зачем -->
+            asp-route="catalog">Каталог</a>
 
     <a class="nav-item nav-link @(area == "admin" ? "active" : "")"
             asp-area="Admin" 

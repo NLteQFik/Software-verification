@@ -1,4 +1,13 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿$(function () {
+    $(document).on('click', '#book-list a.page-link', function (event) {
+        event.preventDefault();
 
-// Write your JavaScript code.
+        var url = $(this).attr('href');
+
+        if (!url) {
+            return;
+        }
+
+        $('#book-list').load(url);
+    });
+});

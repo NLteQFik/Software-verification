@@ -5,3 +5,12 @@ header, footer {
 .nav-color {
     color: rgba(255, 255, 255, 0.5)
 }
+
+.book-card-img {
+    width: 100%;
+    aspect-ratio: 2 / 3; /* книжный формат — 2 части ширина, 3 части высота */
+    object-fit: cover; /* картинка заполняет блок, лишнее обрезается */
+    object-position: center; /* центрируем обрезку */
+    border-top-left-radius: var(--bs-card-border-radius);
+    border-top-right-radius: var(--bs-card-border-radius);
+}

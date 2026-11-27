@@ -1,0 +1,50 @@
+@page "{id:int}"
+@model WEB_453502_ARESHCHANKA.UI.Areas.Admin.Pages.Books.DetailsModel
+
+@{
+    ViewData["Title"] = "Просмотр книги";
+}
+
+<h1>Просмотр книги</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-3 mb-3">
+        @if (!string.IsNullOrEmpty(Model.Book.Image))
+        {
+            <img src="@Model.Book.Image" alt="@Model.Book.Name" class="img-fluid rounded" style="max-height: 320px; object-fit: contain;" />
+        }
+        else
+        {
+            <img src="/images/default-profile-picture.png" alt="Нет изображения" class="img-fluid rounded" style="max-height: 320px; object-fit: contain;" />
+        }
+    </div>
+
+    <div class="col-md-9">
+        <dl class="row">
+            <dt class="col-sm-3">Название</dt>
+            <dd class="col-sm-9">@Model.Book.Name</dd>
+
+            <dt class="col-sm-3">Автор</dt>
+            <dd class="col-sm-9">@Model.Book.Author</dd>
+
+            <dt class="col-sm-3">Описание</dt>
+            <dd class="col-sm-9">@Model.Book.Description</dd>
+
+            <dt class="col-sm-3">Цена</dt>
+            <dd class="col-sm-9">@Model.Book.Price.ToString("C")</dd>
+
+            <dt class="col-sm-3">Категория</dt>
+            <dd class="col-sm-9">@Model.CategoryName</dd>
+        </dl>
+
+        <div class="d-flex gap-2">
+            <a asp-page="./Edit" asp-route-id="@Model.Book.Id" class="btn btn-warning">
+                <i class="bi bi-pencil-square"></i> Редактировать
+            </a>
+            <a asp-page="./Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Назад
+            </a>
+        </div>
+    </div>
+</div>

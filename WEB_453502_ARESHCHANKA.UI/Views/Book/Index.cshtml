@@ -8,20 +8,6 @@
 
 <partial name="_CategoryFilterPartial" />
 
-@if (Model?.Items?.Any() == true)
-{
-    <div class="row row-cols-1 row-cols-md-3 g-4">
-        @foreach (var book in Model.Items)
-        {
-            <partial name="_BookCardPartial" model="book" />
-        }
-    </div>
-
-    <partial name="_PaginationPartial" model="Model" />
-}
-else
-{
-    <div class="alert alert-warning" role="alert">
-        Книги не найдены.
-    </div>
-}
+<div id="book-list">
+    <partial name="_ListPartial" model="Model" />
+</div>

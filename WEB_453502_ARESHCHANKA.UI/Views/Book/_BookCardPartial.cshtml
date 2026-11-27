@@ -9,11 +9,11 @@
     <div class="card h-100">
         @if (!string.IsNullOrEmpty(Model.Image))
         {
-            <img src="@Model.Image" class="card-img-top" alt="@Model.Name" style="height: 250px; object-fit: cover;">
+            <img src="@Model.Image" class="card-img-top book-card-img" alt="@Model.Name">
         }
         else
         {
-            <img src="/Images/no-image.png" class="card-img-top" alt="Нет изображения" style="height: 250px; object-fit: cover;">
+            <img src="/images/default-profile-picture.png" class="card-img-top book-card-img" alt="Нет изображения">
         }
         <div class="card-body">
             <h5 class="card-title">@Model.Name</h5>
@@ -22,8 +22,7 @@
             <p class="card-text"><strong>Цена:</strong> @Model.Price.ToString("C")</p>
         </div>
         <div class="card-footer">
-            <a asp-controller="Cart"
-               asp-action="Add"
+            <a asp-route="cart-add"
                asp-route-id="@Model.Id"
                asp-route-returnurl="@returnUrl"
                class="btn btn-primary">

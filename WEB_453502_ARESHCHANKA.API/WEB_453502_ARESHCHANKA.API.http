@@ -1,0 +1,67 @@
+@host = https://localhost:7002
+
+GET {{host}}/api/categories
+Accept: application/json
+
+###
+
+GET {{host}}/api/books
+Accept: application/json
+
+###
+
+GET {{host}}/api/books?pageNo=2&pageSize=3
+Accept: application/json
+
+###
+
+GET {{host}}/api/books/fantasy
+Accept: application/json
+
+###
+
+GET {{host}}/api/books/1
+Accept: application/json
+
+###
+
+GET {{host}}/Images/1984.jpg
+Accept: image/jpeg
+
+###
+
+POST {{host}}/api/books
+Content-Type: multipart/form-data; boundary=BookBoundary
+
+--BookBoundary
+Content-Disposition: form-data; name="book"
+Content-Type: application/json
+
+{"name":"Новая книга","author":"Автор","description":"Описание книги","price":19.99,"categoryId":1}
+--BookBoundary
+Content-Disposition: form-data; name="file"; filename="1984.jpg"
+Content-Type: image/jpeg
+
+< ./wwwroot/Images/1984.jpg
+--BookBoundary--
+
+###
+
+PUT {{host}}/api/books/1
+Content-Type: multipart/form-data; boundary=BookBoundary
+
+--BookBoundary
+Content-Disposition: form-data; name="book"
+Content-Type: application/json
+
+{"name":"1984","author":"Джордж Оруэлл","description":"Обновлённое описание","price":17.99,"categoryId":1}
+--BookBoundary
+Content-Disposition: form-data; name="file"; filename="1984.jpg"
+Content-Type: image/jpeg
+
+< ./wwwroot/Images/1984.jpg
+--BookBoundary--
+
+###
+
+DELETE {{host}}/api/books/15

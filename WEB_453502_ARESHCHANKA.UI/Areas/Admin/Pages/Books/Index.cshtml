@@ -1,0 +1,83 @@
+@page
+@model WEB_453502_ARESHCHANKA.UI.Areas.Admin.Pages.Books.IndexModel
+
+@{
+    ViewData["Title"] = "Книги";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Книги</h1>
+    <a asp-page="./Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Добавить книгу
+    </a>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger" role="alert">
+        @Model.ErrorMessage
+    </div>
+}
+
+@if (Model.Books.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Изображение</th>
+                    <th>Название</th>
+                    <th>Автор</th>
+                    <th>Цена</th>
+                    <th>Категория</th>
+                    <th class="text-end">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var book in Model.Books)
+                {
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrEmpty(book.Image))
+                            {
+                                <img src="@book.Image" alt="@book.Name" class="admin-book-thumb" style="width: 56px; height: 76px; object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <img src="/images/default-profile-picture.png" alt="Нет изображения" class="admin-book-thumb" style="width: 56px; height: 76px; object-fit: cover;" />
+                            }
+                        </td>
+                        <td>@book.Name</td>
+                        <td>@book.Author</td>
+                        <td>@book.Price.ToString("C")</td>
+                        <td>@Model.GetCategoryName(book.CategoryId)</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-page="./Details" asp-route-id="@book.Id" class="btn btn-sm btn-outline-info" title="Просмотр">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a asp-page="./Edit" asp-route-id="@book.Id" class="btn btn-sm btn-outline-warning" title="Редактировать">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a asp-page="./Delete" asp-route-id="@book.Id" class="btn btn-sm btn-outline-danger" title="Удалить">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (Model.TotalPages > 1)
+    {
+        <pager current-page="@Model.CurrentPage"
+               total-pages="@Model.TotalPages"
+               admin="true"></pager>
+    }
+}
+else
+{
+    <div class="alert alert-info" role="alert">
+        Книги не найдены.
+    </div>
+}

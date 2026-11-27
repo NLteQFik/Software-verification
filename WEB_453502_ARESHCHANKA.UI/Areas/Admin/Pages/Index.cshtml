@@ -1,0 +1,27 @@
+@page
+@{
+    ViewData["Title"] = "Администрирование";
+}
+
+<h1>Администрирование</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-book"></i> Книги
+                </h5>
+                <p class="card-text">
+                    Просмотр, добавление, редактирование и удаление книг.
+                </p>
+            </div>
+            <div class="card-footer">
+                <a asp-page="/Books/Index" class="btn btn-primary">
+                    Управление книгами
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
