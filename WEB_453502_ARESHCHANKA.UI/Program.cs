@@ -1,11 +1,18 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.IdentityModel.Tokens;
+using Serilog;
 using WEB_453502_ARESHCHANKA.UI.Extensions;
 using WEB_453502_ARESHCHANKA.UI.HelperClasses;
+using WEB_453502_ARESHCHANKA.UI.Middleware;
 using WEB_453502_ARESHCHANKA.UI.Models;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseSerilog((context, services, configuration) => configuration
+    .ReadFrom.Configuration(context.Configuration)
+    .ReadFrom.Services(services)
+    .Enrich.FromLogContext());
 
 var uriData = builder.Configuration.GetSection(nameof(UriData)).Get<UriData>() ?? new UriData();
 var keycloakData = builder.Configuration.GetSection("Keycloak").Get<KeycloakData>()
@@ -60,6 +67,8 @@ builder.Services.AddAuthorization(options =>
 });
 
 var app = builder.Build();
+
+app.UseMiddleware<RequestLoggingMiddleware>();
 
 if (!app.Environment.IsDevelopment())
 {

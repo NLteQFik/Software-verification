@@ -74,7 +74,7 @@ namespace WEB_453502_ARESHCHANKA.API.Features
 
             if (totalPages > 0 && pageNo > totalPages)
             {
-                pageNo = totalPages;
+                return ResponseData<ListModel<Book>>.Error("Страница не найдена");
             }
 
             var items = await query

@@ -18,40 +18,41 @@ namespace WEB_453502_ARESHCHANKA.UI.Controllers
         [HttpGet("Catalog/{category?}", Name = "catalog")]
         public async Task<IActionResult> Index(string? category, int pageNo = 1)
         {
-            var bookResponse = await _bookService.GetBookListAsync(category, pageNo);
-
             ViewBag.CurrentCategoryNormalizedName = category;
+            var isAjaxRequest = Request.IsAjaxRequest();
+
+            if (!isAjaxRequest)
+            {
+                var categoryResponse = await _categoryService.GetCategoryListAsync();
+
+                if (!categoryResponse.Successfull)
+                {
+                    return NotFound(categoryResponse.ErrorMessage);
+                }
+
+                ViewBag.Categories = categoryResponse.Data;
+
+                var currentCategory = category == null
+                    ? "Все книги"
+                    : categoryResponse.Data?
+                        .FirstOrDefault(c => c.NormalizedName == category)?.Name
+                        ?? "Все книги";
+
+                ViewBag.CurrentCategory = currentCategory;
+            }
+
+            var bookResponse = await _bookService.GetBookListAsync(category, pageNo);
 
             if (!bookResponse.Successfull)
             {
-                var emptyModel = new ListModel<Book>();
-
-                return Request.IsAjaxRequest()
-                    ? PartialView("_ListPartial", emptyModel)
-                    : View(emptyModel);
+                return NotFound(bookResponse.ErrorMessage);
             }
 
             var listModel = bookResponse.Data ?? new ListModel<Book>();
 
-            if (Request.IsAjaxRequest())
+            if (isAjaxRequest)
             {
                 return PartialView("_ListPartial", listModel);
-            }
-
-            var categoryResponse = await _categoryService.GetCategoryListAsync();
-            if (categoryResponse.Successfull)
-            {
-                ViewBag.Categories = categoryResponse.Data;
-            }
-
-            if (!string.IsNullOrEmpty(category))
-            {
-                var currentCategory = categoryResponse.Data?.FirstOrDefault(c => c.NormalizedName == category);
-                ViewBag.CurrentCategory = currentCategory?.Name ?? "Все книги";
-            }
-            else
-            {
-                ViewBag.CurrentCategory = "Все книги";
             }
 
             return View(listModel);
