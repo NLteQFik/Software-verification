@@ -111,6 +111,80 @@ namespace WEB_453502_ARESHCHANKA.Tests
             }
         }
 
+        [Fact]
+        public async Task Handler_EmptyDatabase_ReturnsEmptyPage()
+        {
+            var (context, connection) = CreateContext(0, 0);
+            using (context)
+            using (connection)
+            {
+                var handler = new GetListOfBooksHandler(context);
+
+                var result = await handler.Handle(
+                    new GetListOfBooks(null),
+                    CancellationToken.None);
+
+                Assert.True(result.Successfull);
+                Assert.NotNull(result.Data);
+                Assert.Empty(result.Data.Items);
+                Assert.Equal(0, result.Data.TotalPages);
+            }
+        }
+
+        [Fact]
+        public async Task Handler_PageNoLessThanOne_ClampsToFirstPage()
+        {
+            var (context, connection) = CreateContext(7, 4);
+            using (context)
+            using (connection)
+            {
+                var handler = new GetListOfBooksHandler(context);
+
+                var result = await handler.Handle(
+                    new GetListOfBooks(null, 0, 3),
+                    CancellationToken.None);
+
+                Assert.True(result.Successfull);
+                Assert.Equal(1, result.Data!.CurrentPage);
+            }
+        }
+
+        [Fact]
+        public async Task Handler_PageSizeLessThanOne_ClampsToOne()
+        {
+            var (context, connection) = CreateContext(7, 4);
+            using (context)
+            using (connection)
+            {
+                var handler = new GetListOfBooksHandler(context);
+
+                var result = await handler.Handle(
+                    new GetListOfBooks(null, 1, 0),
+                    CancellationToken.None);
+
+                Assert.True(result.Successfull);
+                Assert.Single(result.Data!.Items);
+            }
+        }
+
+        [Fact]
+        public async Task Handler_UnknownCategory_ReturnsEmptyPage()
+        {
+            var (context, connection) = CreateContext(7, 4);
+            using (context)
+            using (connection)
+            {
+                var handler = new GetListOfBooksHandler(context);
+
+                var result = await handler.Handle(
+                    new GetListOfBooks("unknown", 1, 3),
+                    CancellationToken.None);
+
+                Assert.True(result.Successfull);
+                Assert.Empty(result.Data!.Items);
+            }
+        }
+
         private static (AppDbContext Context, SqliteConnection Connection) CreateContext(
             int bookCount,
             int fantasyCount)

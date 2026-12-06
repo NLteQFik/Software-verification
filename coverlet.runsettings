@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat code coverage">
+        <Configuration>
+          <Format>cobertura</Format>
+          <Include>
+            [WEB_453502_ARESHCHANKA.Domain]*,
+            [WEB_453502_ARESHCHANKA.API]*,
+            [WEB_453502_ARESHCHANKA.UI]*
+          </Include>
+          <Exclude>
+            [WEB_453502_ARESHCHANKA.Tests]*,
+            [WEB_453502_ARESHCHANKA.Blazor*]*,
+            [WEB_453502_ARESHCHANKA.API]Program,
+            [WEB_453502_ARESHCHANKA.API]WEB_453502_ARESHCHANKA.API.Migrations.*,
+            [WEB_453502_ARESHCHANKA.API]WEB_453502_ARESHCHANKA.API.Data.DbInitializer,
+            [WEB_453502_ARESHCHANKA.API]WEB_453502_ARESHCHANKA.API.Models.AuthServerData,
+            [WEB_453502_ARESHCHANKA.API]Microsoft.AspNetCore.OpenApi.Generated.*,
+            [WEB_453502_ARESHCHANKA.API]System.Runtime.CompilerServices.*,
+            [WEB_453502_ARESHCHANKA.UI]Program,
+            [WEB_453502_ARESHCHANKA.UI]AspNetCoreGeneratedDocument.*,
+            [WEB_453502_ARESHCHANKA.UI]WEB_453502_ARESHCHANKA.UI.Extensions.HostingExtensions,
+            [WEB_453502_ARESHCHANKA.UI]WEB_453502_ARESHCHANKA.UI.Models.UriData,
+            [WEB_453502_ARESHCHANKA.UI]WEB_453502_ARESHCHANKA.UI.Models.ErrorViewModel,
+            [WEB_453502_ARESHCHANKA.UI]WEB_453502_ARESHCHANKA.UI.HelperClasses.KeycloakData
+          </Exclude>
+          <ExcludeByAttribute>
+            GeneratedCodeAttribute,
+            ExcludeFromCodeCoverageAttribute
+          </ExcludeByAttribute>
+          <SkipAutoProps>false</SkipAutoProps>
+          <DeterministicReport>true</DeterministicReport>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>
