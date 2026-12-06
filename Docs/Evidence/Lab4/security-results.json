@@ -1,0 +1,151 @@
+{
+  "generatedAt": "2026-12-07T10:33:42.702715+00:00",
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "id": "SEC-01",
+      "title": "Админка без авторизации",
+      "requirement": "FR-20, NFR-02",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true,
+      "leaks": [],
+      "note": "",
+      "responsePreview": ""
+    },
+    {
+      "id": "SEC-02",
+      "title": "Админка пользователем без роли",
+      "requirement": "FR-20, NFR-02",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true,
+      "leaks": [],
+      "note": "",
+      "responsePreview": ""
+    },
+    {
+      "id": "SEC-03",
+      "title": "Админка администратором",
+      "requirement": "FR-20",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true,
+      "leaks": [],
+      "note": "",
+      "responsePreview": "<!DOCTYPE html>\r\n\r\n<html>\r\n<head>\r\n    <meta name=\"viewport\" \r\n          content=\"width=device-width\" />\r\n    <title>Index</title>\r\n    <link rel=\"stylesheet\" href=\"/lib/bootstrap/dist/css/bootstrap.min.css\" />\r\n    <link rel=\"stylesheet\" href=\"/css/site.css?v=2btQV9BSAYwVcjr32Qs-5vU0_U13LY94UUJKCeoKd1U\" />\r\n    <link rel=\"stylesheet\" href=\"/lib/font-awesome/css/all.min.css\" />\r\n    <link rel=\"stylesheet\" href=\"/lib/bootstrap-icons/font/bootstrap-icons.min.css\" />\r\n</head>\r\n<body>\r\n    <header b"
+    },
+    {
+      "id": "SEC-04",
+      "title": "IDOR: пользователь меняет книгу id=2",
+      "requirement": "FR-20, NFR-02",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true,
+      "leaks": [],
+      "note": "",
+      "responsePreview": ""
+    },
+    {
+      "id": "SEC-05",
+      "title": "Книга id=2 не изменена после IDOR-попытки",
+      "requirement": "NFR-04",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true,
+      "leaks": [],
+      "note": "",
+      "responsePreview": "{\"id\":2,\"name\":\"Солярис\",\"author\":\"Станислав Лем\",\"description\":\"Философская фантастика о контакте с иным разумом.\",\"price\":18.4,\"image\":\"Images/solaris.jpg\",\"mimeType\":\"image/jpeg\",\"categoryId\":1,\"category\":null}"
+    },
+    {
+      "id": "SEC-06",
+      "title": "IDOR: пользователь удаляет книгу id=2",
+      "requirement": "FR-20, NFR-02",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true,
+      "leaks": [],
+      "note": "",
+      "responsePreview": ""
+    },
+    {
+      "id": "SEC-07",
+      "title": "Книга id=2 существует после попытки удаления",
+      "requirement": "NFR-04",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true,
+      "leaks": [],
+      "note": "",
+      "responsePreview": "{\"id\":2,\"name\":\"Солярис\",\"author\":\"Станислав Лем\",\"description\":\"Философская фантастика о контакте с иным разумом.\",\"price\":18.4,\"image\":\"Images/solaris.jpg\",\"mimeType\":\"image/jpeg\",\"categoryId\":1,\"category\":null}"
+    },
+    {
+      "id": "SEC-08",
+      "title": "Битый JSON в создании книги",
+      "requirement": "NFR-04",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true,
+      "leaks": [],
+      "note": "",
+      "responsePreview": "\"Invalid book data\""
+    },
+    {
+      "id": "SEC-09",
+      "title": "404 без стека вызовов",
+      "requirement": "NFR-04",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true,
+      "leaks": [],
+      "note": "",
+      "responsePreview": ""
+    },
+    {
+      "id": "SEC-10",
+      "title": "Несуществующий endpoint без стека",
+      "requirement": "NFR-04",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true,
+      "leaks": [],
+      "note": "",
+      "responsePreview": ""
+    },
+    {
+      "id": "SEC-11",
+      "title": "SQL-подобный ввод в фильтре категории",
+      "requirement": "NFR-04",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true,
+      "leaks": [],
+      "note": "",
+      "responsePreview": ""
+    },
+    {
+      "id": "SEC-12",
+      "title": "404 категории без внутренних путей",
+      "requirement": "NFR-04",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true,
+      "leaks": [],
+      "note": "",
+      "responsePreview": "{\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.5.5\",\"title\":\"Not Found\",\"status\":404,\"traceId\":\"00-9fef34d76789c08a65f4f8f307281154-f6811563cee477e4-00\"}"
+    },
+    {
+      "id": "SEC-13",
+      "title": "404 для проверки логирования",
+      "requirement": "NFR-08",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true,
+      "leaks": [],
+      "note": "",
+      "responsePreview": ""
+    }
+  ]
+}

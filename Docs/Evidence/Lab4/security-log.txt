@@ -1,0 +1,5 @@
+---> request /api/books/999999 returns 404
+---> request /api/does-not-exist returns 404
+---> request /api/books/fantasy'%20OR%201=1%20-- returns 404
+---> request /api/categories/999999 returns 404
+---> request /missing-for-log-check returns 404
