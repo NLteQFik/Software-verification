@@ -1,0 +1,39 @@
+@startuml UseCases
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Покупатель" as Customer
+actor "Администратор\n(POWER-USER)" as Admin
+actor "Внешний клиент API" as Client
+actor "Keycloak" as Keycloak <<external>>
+
+rectangle "BookStore" {
+  usecase "UC-01 Просмотр каталога\n(фильтр + пагинация)" as UC01
+  usecase "UC-02 Просмотр карточки книги" as UC02
+  usecase "UC-03 Управление корзиной" as UC03
+  usecase "UC-04 Администрирование книг\n(CRUD + изображение)" as UC04
+  usecase "UC-05 Регистрация и вход" as UC05
+  usecase "UC-06 Работа с REST API книг" as UC06
+  usecase "UC-07 Управление категориями" as UC07
+}
+
+Customer --> UC01
+Customer --> UC02
+Customer --> UC03
+Customer --> UC05
+
+Admin --> UC04
+Admin --> UC07
+
+Client --> UC06
+Client --> UC07
+
+UC05 ..> Keycloak : <<include>> OIDC
+UC04 ..> Keycloak : <<include>> JWT
+UC06 ..> Keycloak : <<include>> JWT
+
+UC01 ..> UC02 : <<extend>>
+UC01 ..> UC03 : <<extend>>
+UC04 ..> UC07 : <<include>>
+@enduml
