@@ -43,14 +43,12 @@ public sealed class AddNewBookTests
     [Trait("Requirement", "FR-15")]
     public async Task Handler_ValidRequest_CreatesBookAndReturnsCreated()
     {
-        // Arrange
         using var database = SqliteTestDatabase.Create();
         var category = database.AddCategory();
         var validator = CreateValidator();
         var mediator = CreateMediator();
         var cache = TestCache.Create();
 
-        // Act
         var result = await AddNewBook.Handler(
             CreateJson(categoryId: category.Id),
             file: null,
@@ -60,7 +58,6 @@ public sealed class AddNewBookTests
             cache,
             CancellationToken.None);
 
-        // Assert
         var created = Assert.IsType<Created<Book>>(result);
         Assert.Equal("Новая книга", created.Value!.Name);
         Assert.Equal(category.Id, created.Value.CategoryId);
@@ -71,11 +68,9 @@ public sealed class AddNewBookTests
     [Trait("Requirement", "FR-15")]
     public async Task Handler_EmptyBookPayload_ReturnsBadRequest()
     {
-        // Arrange
         using var database = SqliteTestDatabase.Create();
         var cache = TestCache.Create();
 
-        // Act
         var result = await AddNewBook.Handler(
             book: null,
             file: null,
@@ -85,7 +80,6 @@ public sealed class AddNewBookTests
             cache,
             CancellationToken.None);
 
-        // Assert
         Assert.IsType<BadRequest<string>>(result);
     }
 
@@ -93,11 +87,9 @@ public sealed class AddNewBookTests
     [Trait("Requirement", "FR-15")]
     public async Task Handler_InvalidJson_ReturnsBadRequest()
     {
-        // Arrange
         using var database = SqliteTestDatabase.Create();
         var cache = TestCache.Create();
 
-        // Act
         var result = await AddNewBook.Handler(
             "{ not-a-json",
             file: null,
@@ -107,7 +99,6 @@ public sealed class AddNewBookTests
             cache,
             CancellationToken.None);
 
-        // Assert
         Assert.IsType<BadRequest<string>>(result);
     }
 
@@ -115,11 +106,9 @@ public sealed class AddNewBookTests
     [Trait("Requirement", "FR-15")]
     public async Task Handler_JsonNull_ReturnsBadRequest()
     {
-        // Arrange
         using var database = SqliteTestDatabase.Create();
         var cache = TestCache.Create();
 
-        // Act
         var result = await AddNewBook.Handler(
             "null",
             file: null,
@@ -129,7 +118,6 @@ public sealed class AddNewBookTests
             cache,
             CancellationToken.None);
 
-        // Assert
         Assert.IsType<BadRequest<string>>(result);
     }
 
@@ -146,12 +134,10 @@ public sealed class AddNewBookTests
         decimal price,
         string expectedField)
     {
-        // Arrange
         using var database = SqliteTestDatabase.Create();
         var category = database.AddCategory();
         var cache = TestCache.Create();
 
-        // Act
         var result = await AddNewBook.Handler(
             CreateJson(name, author, description, price, category.Id),
             file: null,
@@ -161,7 +147,6 @@ public sealed class AddNewBookTests
             cache,
             CancellationToken.None);
 
-        // Assert
         var badRequest = Assert.IsType<BadRequest<IEnumerable<string>>>(result);
         Assert.Contains(
             badRequest.Value!,
@@ -174,11 +159,9 @@ public sealed class AddNewBookTests
     [Trait("Requirement", "FR-15")]
     public async Task Handler_UnknownCategory_ReturnsBadRequest()
     {
-        // Arrange
         using var database = SqliteTestDatabase.Create();
         var cache = TestCache.Create();
 
-        // Act
         var result = await AddNewBook.Handler(
             CreateJson(categoryId: 999),
             file: null,
@@ -188,7 +171,6 @@ public sealed class AddNewBookTests
             cache,
             CancellationToken.None);
 
-        // Assert
         var badRequest = Assert.IsType<BadRequest<string>>(result);
         Assert.Contains("category", badRequest.Value!, StringComparison.OrdinalIgnoreCase);
     }
@@ -197,13 +179,11 @@ public sealed class AddNewBookTests
     [Trait("Requirement", "FR-10")]
     public async Task Handler_InvalidFileExtension_ReturnsBadRequest()
     {
-        // Arrange
         using var database = SqliteTestDatabase.Create();
         var category = database.AddCategory();
         var cache = TestCache.Create();
         var file = TestFormFactory.CreateFile("malware.exe", "application/octet-stream");
 
-        // Act
         var result = await AddNewBook.Handler(
             CreateJson(categoryId: category.Id),
             file,
@@ -213,7 +193,6 @@ public sealed class AddNewBookTests
             cache,
             CancellationToken.None);
 
-        // Assert
         var badRequest = Assert.IsType<BadRequest<string>>(result);
         Assert.Contains("image", badRequest.Value!, StringComparison.OrdinalIgnoreCase);
     }
@@ -222,14 +201,12 @@ public sealed class AddNewBookTests
     [Trait("Requirement", "FR-10")]
     public async Task Handler_ValidImage_SavesImageAndReturnsCreatedBookWithUrl()
     {
-        // Arrange
         using var database = SqliteTestDatabase.Create();
         var category = database.AddCategory();
         var cache = TestCache.Create();
         var file = TestFormFactory.CreateFile();
         var mediator = CreateMediator("http://localhost/Images/saved.jpg");
 
-        // Act
         var result = await AddNewBook.Handler(
             CreateJson(categoryId: category.Id),
             file,
@@ -239,7 +216,6 @@ public sealed class AddNewBookTests
             cache,
             CancellationToken.None);
 
-        // Assert
         var created = Assert.IsType<Created<Book>>(result);
         Assert.Equal("http://localhost/Images/saved.jpg", created.Value!.Image);
         Assert.Equal("image/jpeg", created.Value.MimeType);

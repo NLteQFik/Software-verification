@@ -2,9 +2,6 @@ using Microsoft.Extensions.Logging;
 
 namespace WEB_453502_ARESHCHANKA.Tests.TestInfrastructure;
 
-/// <summary>
-/// Тестовый логгер, сохраняющий сообщения для проверки логирования.
-/// </summary>
 public sealed class TestLogger<T> : ILogger<T>
 {
     public List<LogEntry> Entries { get; } = new();

@@ -68,15 +68,12 @@ public sealed class AccountControllerTests
     [Trait("Requirement", "FR-19")]
     public void Register_Get_ReturnsEmptyForm()
     {
-        // Arrange
         var controller = CreateController(
             CreateFactory(new StubHttpMessageHandler(HttpStatusCode.OK)),
             CreateTokenAccessor());
 
-        // Act
         var result = controller.Register();
 
-        // Assert
         var view = Assert.IsType<ViewResult>(result);
         Assert.IsType<RegisterUserViewModel>(view.Model);
     }
@@ -85,15 +82,12 @@ public sealed class AccountControllerTests
     [Trait("Requirement", "FR-19")]
     public async Task Register_PostInvalidModelState_ReturnsViewWithoutApiCall()
     {
-        // Arrange
         var handler = new StubHttpMessageHandler(HttpStatusCode.OK);
         var controller = CreateController(CreateFactory(handler), CreateTokenAccessor());
         controller.ModelState.AddModelError("Email", "required");
 
-        // Act
         var result = await controller.Register(new RegisterUserViewModel());
 
-        // Assert
         Assert.IsType<ViewResult>(result);
         Assert.Empty(handler.Requests);
     }
@@ -102,7 +96,6 @@ public sealed class AccountControllerTests
     [Trait("Requirement", "FR-19")]
     public async Task Register_TokenFailure_ReturnsViewWithError()
     {
-        // Arrange
         var tokenAccessor = Substitute.For<ITokenAccessor>();
         tokenAccessor
             .SetAuthorizationHeaderAsync(Arg.Any<HttpClient>(), Arg.Any<bool>())
@@ -116,10 +109,8 @@ public sealed class AccountControllerTests
             ConfirmPassword = "Password1"
         };
 
-        // Act
         var result = await controller.Register(model);
 
-        // Assert
         Assert.IsType<ViewResult>(result);
         Assert.Contains(
             controller.ModelState[string.Empty]!.Errors,
@@ -130,7 +121,6 @@ public sealed class AccountControllerTests
     [Trait("Requirement", "FR-19")]
     public async Task Register_InvalidAvatar_ReturnsViewWithFileError()
     {
-        // Arrange
         var fileService = Substitute.For<IFileService>();
         fileService.SaveFileAsync(Arg.Any<IFormFile>())
             .Returns(Task.FromException<string>(new InvalidDataException("bad image")));
@@ -144,10 +134,8 @@ public sealed class AccountControllerTests
             Avatar = TestFormFactory.CreateFile()
         };
 
-        // Act
         var result = await controller.Register(model);
 
-        // Assert
         Assert.IsType<ViewResult>(result);
         Assert.Contains(
             controller.ModelState[nameof(model.Avatar)]!.Errors,
@@ -159,7 +147,6 @@ public sealed class AccountControllerTests
     [Trait("Requirement", "FR-19")]
     public async Task Register_Success_RedirectsToHome()
     {
-        // Arrange
         var handler = new StubHttpMessageHandler(
             HttpStatusCode.Created,
             """{"id":"user-1"}""");
@@ -171,10 +158,8 @@ public sealed class AccountControllerTests
             ConfirmPassword = "Password1"
         };
 
-        // Act
         var result = await controller.Register(model);
 
-        // Assert
         var redirect = Assert.IsType<RedirectToActionResult>(result);
         Assert.Equal("Index", redirect.ActionName);
         Assert.Equal("Home", redirect.ControllerName);
@@ -186,7 +171,6 @@ public sealed class AccountControllerTests
     [Trait("Requirement", "FR-19")]
     public async Task Register_KeycloakError_ReturnsViewWithError()
     {
-        // Arrange
         var handler = new StubHttpMessageHandler(
             HttpStatusCode.BadRequest,
             """{"error":"invalid"}""");
@@ -198,10 +182,8 @@ public sealed class AccountControllerTests
             ConfirmPassword = "Password1"
         };
 
-        // Act
         var result = await controller.Register(model);
 
-        // Assert
         Assert.IsType<ViewResult>(result);
         Assert.Contains(
             controller.ModelState[string.Empty]!.Errors,
@@ -212,7 +194,6 @@ public sealed class AccountControllerTests
     [Trait("Requirement", "FR-19")]
     public async Task Register_WithAvatar_UsesSavedAvatarUrl()
     {
-        // Arrange
         var fileService = Substitute.For<IFileService>();
         fileService.SaveFileAsync(Arg.Any<IFormFile>())
             .Returns(Task.FromResult("/images/avatar.png"));
@@ -226,10 +207,8 @@ public sealed class AccountControllerTests
             Avatar = TestFormFactory.CreateFile()
         };
 
-        // Act
         var result = await controller.Register(model);
 
-        // Assert
         Assert.IsType<RedirectToActionResult>(result);
         await fileService.Received(1).SaveFileAsync(model.Avatar);
     }
@@ -237,15 +216,12 @@ public sealed class AccountControllerTests
     [Fact]
     public void AccessDenied_ReturnsView()
     {
-        // Arrange
         var controller = CreateController(
             CreateFactory(new StubHttpMessageHandler(HttpStatusCode.OK)),
             CreateTokenAccessor());
 
-        // Act
         var result = controller.AccessDenied();
 
-        // Assert
         Assert.IsType<ViewResult>(result);
     }
 
@@ -253,7 +229,6 @@ public sealed class AccountControllerTests
     [Trait("Requirement", "FR-19")]
     public async Task Login_ChallengesKeycloakScheme()
     {
-        // Arrange
         var authentication = Substitute.For<IAuthenticationService>();
         authentication
             .ChallengeAsync(Arg.Any<HttpContext>(), "keycloak", Arg.Any<AuthenticationProperties>())
@@ -265,10 +240,8 @@ public sealed class AccountControllerTests
             .AddSingleton(authentication)
             .BuildServiceProvider();
 
-        // Act
         await controller.Login();
 
-        // Assert
         await authentication.Received(1).ChallengeAsync(
             Arg.Any<HttpContext>(),
             "keycloak",
@@ -279,7 +252,6 @@ public sealed class AccountControllerTests
     [Trait("Requirement", "FR-19")]
     public async Task Logout_SignsOutOfCookieAndKeycloak()
     {
-        // Arrange
         var authentication = Substitute.For<IAuthenticationService>();
         authentication
             .SignOutAsync(Arg.Any<HttpContext>(), Arg.Any<string>(), Arg.Any<AuthenticationProperties>())
@@ -291,10 +263,8 @@ public sealed class AccountControllerTests
             .AddSingleton(authentication)
             .BuildServiceProvider();
 
-        // Act
         await controller.Logout();
 
-        // Assert
         await authentication.Received(2).SignOutAsync(
             Arg.Any<HttpContext>(),
             Arg.Any<string>(),

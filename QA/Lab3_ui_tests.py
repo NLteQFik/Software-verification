@@ -10,7 +10,7 @@ import requests
 from playwright.sync_api import sync_playwright, expect
 
 BASE_URL = "http://127.0.0.1:7010"
-EVIDENCE = Path("Docs/Evidence/Lab3/ui")
+EVIDENCE = Path("Docs/Materials/Evidence/Lab3/ui")
 EVIDENCE.mkdir(parents=True, exist_ok=True)
 
 results = []
@@ -168,7 +168,7 @@ def run_case(case_id, title, requirement, action):
                 "requirement": requirement,
                 "passed": True,
                 "note": "",
-                "screenshot": f"Evidence/ui/{case_id}.png",
+                "screenshot": (EVIDENCE / f"{case_id}.png").as_posix(),
             }
         )
         print(f"{case_id} PASS {title}")
@@ -185,7 +185,7 @@ def run_case(case_id, title, requirement, action):
                 "requirement": requirement,
                 "passed": False,
                 "note": str(exc)[:500],
-                "screenshot": f"Evidence/ui/{case_id}_failure.png",
+                "screenshot": (EVIDENCE / f"{case_id}_failure.png").as_posix(),
             }
         )
         print(f"{case_id} FAIL {title}: {exc}")
@@ -396,8 +396,8 @@ def main():
         "results": results,
     }
     summary["passRate"] = round(summary["passed"] / summary["total"] * 100, 2)
-    (Path("Docs/Evidence/Lab3")).mkdir(parents=True, exist_ok=True)
-    (Path("Docs/Evidence/Lab3") / "ui-results.json").write_text(
+    (Path("Docs/Materials/Evidence/Lab3")).mkdir(parents=True, exist_ok=True)
+    (Path("Docs/Materials/Evidence/Lab3") / "ui-results.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print(json.dumps({"total": summary["total"], "passed": summary["passed"], "failed": summary["failed"]}, ensure_ascii=False))

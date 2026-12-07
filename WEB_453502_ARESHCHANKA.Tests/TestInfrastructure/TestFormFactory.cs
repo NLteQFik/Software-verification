@@ -5,9 +5,6 @@ using Microsoft.AspNetCore.Http;
 
 namespace WEB_453502_ARESHCHANKA.Tests.TestInfrastructure;
 
-/// <summary>
-/// Фабрика тестовых файлов и multipart-форм.
-/// </summary>
 public static class TestFormFactory
 {
     public static FormFile CreateFile(

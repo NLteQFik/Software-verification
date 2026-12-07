@@ -3,9 +3,6 @@ using Microsoft.AspNetCore.Http;
 
 namespace WEB_453502_ARESHCHANKA.Tests.TestInfrastructure;
 
-/// <summary>
-/// Простая реализация ISession для модульных тестов SessionCart.
-/// </summary>
 public sealed class TestSession : ISession
 {
     private readonly Dictionary<string, byte[]> _store = new(StringComparer.Ordinal);

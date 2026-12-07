@@ -8,9 +8,9 @@ header, footer {
 
 .book-card-img {
     width: 100%;
-    aspect-ratio: 2 / 3; /* книжный формат — 2 части ширина, 3 части высота */
-    object-fit: cover; /* картинка заполняет блок, лишнее обрезается */
-    object-position: center; /* центрируем обрезку */
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    object-position: center;
     border-top-left-radius: var(--bs-card-border-radius);
     border-top-right-radius: var(--bs-card-border-radius);
 }

@@ -128,7 +128,7 @@ namespace WEB_453502_ARESHCHANKA.UI.Services.BookService
                     Id = 9,
                     Name = "Краткая история времени",
                     Author = "Стивен Хокинг",
-                    Description = "От Большого взрыва до чёрных дыр — просто о сложном.",
+                    Description = "От Большого взрыва до чёрных дыр – просто о сложном.",
                     Price = 25.00m,
                     Image = "Images/time.jpg",
                     MimeType = "image/jpeg",

@@ -19,16 +19,13 @@ public sealed class ApiCategoryServiceTests
     [Trait("Requirement", "FR-18")]
     public async Task GetCategoryListAsync_Success_ReturnsCategories()
     {
-        // Arrange
         var handler = new StubHttpMessageHandler(
             HttpStatusCode.OK,
             """[{"id":1,"name":"Фантастика","normalizedName":"fantasy"}]""");
         var service = CreateService(handler);
 
-        // Act
         var response = await service.GetCategoryListAsync();
 
-        // Assert
         Assert.True(response.Successfull);
         Assert.Single(response.Data!);
         Assert.Equal("Фантастика", response.Data![0].Name);
@@ -38,14 +35,11 @@ public sealed class ApiCategoryServiceTests
     [Trait("Requirement", "FR-18")]
     public async Task GetCategoryListAsync_ServerError_ReturnsError()
     {
-        // Arrange
         var handler = new StubHttpMessageHandler(HttpStatusCode.InternalServerError);
         var service = CreateService(handler);
 
-        // Act
         var response = await service.GetCategoryListAsync();
 
-        // Assert
         Assert.False(response.Successfull);
         Assert.Contains("InternalServerError", response.ErrorMessage);
     }
@@ -54,14 +48,11 @@ public sealed class ApiCategoryServiceTests
     [Trait("Requirement", "FR-18")]
     public async Task GetCategoryListAsync_InvalidJson_ReturnsError()
     {
-        // Arrange
         var handler = new StubHttpMessageHandler(HttpStatusCode.OK, "not-a-json");
         var service = CreateService(handler);
 
-        // Act
         var response = await service.GetCategoryListAsync();
 
-        // Assert
         Assert.False(response.Successfull);
         Assert.NotNull(response.ErrorMessage);
     }
@@ -70,15 +61,12 @@ public sealed class ApiCategoryServiceTests
     [Trait("Requirement", "FR-18")]
     public async Task GetCategoryListAsync_NetworkError_ReturnsError()
     {
-        // Arrange
         var handler = new StubHttpMessageHandler(_ =>
             throw new HttpRequestException("network down"));
         var service = CreateService(handler);
 
-        // Act
         var response = await service.GetCategoryListAsync();
 
-        // Assert
         Assert.False(response.Successfull);
         Assert.Contains("network down", response.ErrorMessage);
     }

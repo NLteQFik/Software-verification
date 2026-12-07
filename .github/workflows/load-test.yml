@@ -1,0 +1,71 @@
+name: Load test
+
+on:
+  workflow_dispatch:
+    inputs:
+      users:
+        description: Number of concurrent users
+        required: false
+        default: '50'
+      duration:
+        description: Test duration, for example 30s
+        required: false
+        default: '30s'
+
+permissions:
+  contents: read
+
+jobs:
+  load:
+    name: Locust load test
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build TestHost
+        run: dotnet build WEB_453502_ARESHCHANKA.TestHost/WEB_453502_ARESHCHANKA.TestHost.csproj --configuration Release
+
+      - name: Start TestHost
+        run: |
+          nohup dotnet run --project WEB_453502_ARESHCHANKA.TestHost --configuration Release --no-build > testhost.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -s -o /dev/null http://127.0.0.1:7010/; then
+              echo "TestHost is up"
+              exit 0
+            fi
+            sleep 1
+          done
+          cat testhost.log
+          exit 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install locust matplotlib
+
+      - name: Run load test
+        run: |
+          locust -f QA/Lab5_Load/locustfile.py --headless \
+            -u "${{ inputs.users }}" -r 10 -t "${{ inputs.duration }}" \
+            --host http://127.0.0.1:7010 \
+            --csv Docs/Materials/Evidence/Lab5/load --only-summary
+          python QA/Lab5_Load/analyze.py
+
+      - name: Upload load evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: load-evidence
+          path: Docs/Materials/Evidence/Lab5
+          if-no-files-found: warn

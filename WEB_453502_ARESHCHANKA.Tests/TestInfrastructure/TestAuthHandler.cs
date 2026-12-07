@@ -6,10 +6,6 @@ using Microsoft.Extensions.Options;
 
 namespace WEB_453502_ARESHCHANKA.Tests.TestInfrastructure;
 
-/// <summary>
-/// Тестовая схема аутентификации: по умолчанию выдаёт роль POWER-USER.
-/// Заголовок X-Anonymous имитирует отсутствие входа, X-Role: user — пользователя без прав.
-/// </summary>
 public sealed class TestAuthHandler : AuthenticationHandler<AuthenticationSchemeOptions>
 {
     public const string SchemeName = "Test";

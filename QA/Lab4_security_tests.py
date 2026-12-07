@@ -5,7 +5,7 @@ from pathlib import Path
 import requests
 
 BASE_URL = "http://127.0.0.1:7010"
-EVIDENCE = Path("Docs/Evidence/Lab4")
+EVIDENCE = Path("Docs/Materials/Evidence/Lab4")
 EVIDENCE.mkdir(parents=True, exist_ok=True)
 results = []
 
@@ -49,7 +49,6 @@ def main():
     admin_headers = {"Authorization": f"Bearer {admin}"}
     user_headers = {"Authorization": f"Bearer {user}"}
 
-    # Доступ в авторизованную зону без авторизации
     r = requests.get(f"{BASE_URL}/Admin/Books", allow_redirects=False, timeout=10)
     add("SEC-01", "Админка без авторизации", "FR-20, NFR-02", 401, r)
 
@@ -69,7 +68,6 @@ def main():
     )
     add("SEC-03", "Админка администратором", "FR-20", 200, r)
 
-    # IDOR: изменение чужой книги пользователем без прав
     r = requests.put(
         f"{BASE_URL}/api/books/2",
         headers=user_headers,
@@ -88,7 +86,6 @@ def main():
     r = requests.get(f"{BASE_URL}/api/books/2", headers=admin_headers, timeout=10)
     add("SEC-07", "Книга id=2 существует после попытки удаления", "NFR-04", 200, r)
 
-    # Ошибки не должны раскрывать внутренности
     r = requests.post(
         f"{BASE_URL}/api/books",
         headers=admin_headers,
@@ -113,7 +110,6 @@ def main():
     r = requests.get(f"{BASE_URL}/api/categories/999999", headers=admin_headers, timeout=10)
     add("SEC-12", "404 категории без внутренних путей", "NFR-04", 404, r)
 
-    # Проверка логирования: запрос с 404 должен попасть в лог TestHost
     r = requests.get(f"{BASE_URL}/missing-for-log-check", timeout=10)
     add("SEC-13", "404 для проверки логирования", "NFR-08", 404, r)
 

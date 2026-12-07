@@ -1,13 +1,19 @@
 import json
+import os
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright, expect
 
 BASE_URL = "http://127.0.0.1:7010"
-EVIDENCE = Path("Docs/Evidence/Lab4")
+EVIDENCE = Path("Docs/Materials/Evidence/Lab4")
 EVIDENCE.mkdir(parents=True, exist_ok=True)
 
-browser_names = ["chromium", "firefox", "webkit"]
+allowed_browsers = {"chromium", "firefox", "edge", "webkit"}
+browser_names = [
+    name.strip()
+    for name in os.environ.get("COMPAT_BROWSERS", "chromium,firefox,edge,webkit").split(",")
+    if name.strip() in allowed_browsers
+]
 viewports = [(360, 800), (768, 1024), (1280, 900)]
 results = []
 
@@ -43,11 +49,9 @@ def check_page(page, viewport_name):
     checks["pagination_visible"] = page.locator("#book-list .pagination").count() == 1
     checks["catalog_heading"] = page.locator("h1").inner_text().strip() == "Каталог книг"
 
-    # Пустой список
     page.goto(f"{BASE_URL}/Catalog/empty", wait_until="networkidle")
     checks["empty_state_visible"] = page.locator(".alert-warning").count() == 1
 
-    # Длинный текст
     page.goto(f"{BASE_URL}/Catalog?pageNo=6", wait_until="networkidle")
     long_title = page.locator("#book-list .card-title").first
     checks["long_text_visible"] = len(long_title.inner_text()) > 50
@@ -60,32 +64,27 @@ def check_page(page, viewport_name):
         }"""
     )
 
-    # Ссылка «Каталог» в меню
     page.goto(f"{BASE_URL}/", wait_until="networkidle")
     page.locator("a.nav-link", has_text="Каталог").click()
     page.wait_for_load_state("networkidle")
     checks["nav_catalog_link"] = "/Catalog" in page.url
 
-    # Фокус в поле ввода на главной
     page.goto(f"{BASE_URL}/", wait_until="networkidle")
     page.locator("#login").focus()
     checks["focus_login_field"] = page.evaluate(
         "() => document.activeElement && document.activeElement.id === 'login'"
     )
 
-    # Логотип: должен вести на главную
     page.goto(f"{BASE_URL}/Catalog", wait_until="networkidle")
     page.locator("a.navbar-brand").click()
     page.wait_for_timeout(300)
     checks["logo_goes_home"] = page.url.rstrip("/") == BASE_URL
 
-    # Favicon: браузер запрашивает /favicon.ico; файл должен отдаваться
     page.goto(f"{BASE_URL}/", wait_until="networkidle")
     checks["favicon_link_present"] = page.locator('link[rel="icon"], link[rel="shortcut icon"]').count() > 0
     favicon = page.request.get(f"{BASE_URL}/favicon.ico")
     checks["favicon_available"] = favicon.status == 200
 
-    # Наведение на кнопку
     page.goto(f"{BASE_URL}/Catalog", wait_until="networkidle")
     button = page.locator("#book-list .card a.btn-primary").first
     before = button.evaluate("el => getComputedStyle(el).backgroundColor")
@@ -94,7 +93,6 @@ def check_page(page, viewport_name):
     after = button.evaluate("el => getComputedStyle(el).backgroundColor")
     checks["button_hover_effect"] = before != after
 
-    # Много элементов: пагинация и отсутствие ошибок 404 (кроме favicon)
     page.goto(f"{BASE_URL}/Catalog?pageNo=12", wait_until="networkidle")
     checks["last_page_accessible"] = page.locator("#book-list .card").count() > 0
 
@@ -114,8 +112,11 @@ def check_page(page, viewport_name):
 def main():
     with sync_playwright() as playwright:
         for browser_name in browser_names:
-            browser_type = getattr(playwright, browser_name)
-            browser = browser_type.launch(headless=True)
+            if browser_name == "edge":
+                browser = playwright.chromium.launch(channel="msedge", headless=True)
+            else:
+                browser_type = getattr(playwright, browser_name)
+                browser = browser_type.launch(headless=True)
 
             for width, height in viewports:
                 context = browser.new_context(
@@ -126,7 +127,7 @@ def main():
                 try:
                     outcome = check_page(page, f"{width}x{height}")
                     outcome["browser"] = browser_name
-                    outcome["screenshot"] = f"Evidence/compat_{browser_name}_{width}.png"
+                    outcome["screenshot"] = (EVIDENCE / f"compat_{browser_name}_{width}.png").as_posix()
                     page.screenshot(path=str(EVIDENCE / f"compat_{browser_name}_{width}.png"), full_page=False)
                     results.append(outcome)
                     print(f"{browser_name} {width}x{height}: " + ", ".join(
@@ -135,7 +136,6 @@ def main():
                 finally:
                     context.close()
 
-            # Мобильная эмуляция (iPhone 13) в том же движке
             mobile = playwright.devices["iPhone 13"]
             context = browser.new_context(
                 **mobile,
@@ -145,7 +145,7 @@ def main():
             try:
                 outcome = check_page(page, "iPhone 13")
                 outcome["browser"] = browser_name
-                outcome["screenshot"] = f"Evidence/compat_{browser_name}_mobile.png"
+                outcome["screenshot"] = (EVIDENCE / f"compat_{browser_name}_mobile.png").as_posix()
                 page.screenshot(path=str(EVIDENCE / f"compat_{browser_name}_mobile.png"), full_page=False)
                 results.append(outcome)
                 print(f"{browser_name} mobile: " + ", ".join(

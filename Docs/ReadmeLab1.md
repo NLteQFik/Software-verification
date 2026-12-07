@@ -1,9 +1,4 @@
-# Лабораторная работа №1. Анализ требований и модель состояний
-
-**Проект:** учебный веб-магазин книг `WEB_453502_ARESHCHANKA`.
-**Дисциплина:** «Тестирование программного обеспечения».
-**Выполнил:** студент группы WEB-453502, Арещенко.
-**Дата:** декабрь 2026.
+# Лабораторная работа №1
 
 ## 1. Цель работы
 
@@ -25,17 +20,7 @@
 
 ## 3. Краткое описание проекта
 
-`WEB_453502_ARESHCHANKA` — веб-приложение книжного магазина:
-
-- каталог книг с фильтрацией по категориям и пагинацией;
-- карточка книги с изображением, ценой, автором и описанием;
-- корзина покупателя в сессии;
-- административная панель Razor Pages для CRUD книг и загрузки изображений;
-- REST API книг и категорий;
-- аутентификация через Keycloak (OIDC для UI, JWT для API);
-- PostgreSQL, Redis HybridCache, Serilog.
-
-Подробное описание архитектуры и запуска — в корневом [`README.md`](../README.md).
+Описание проекта, архитектуры и запуска – в корневом [`README.md`](../README.md).
 
 ## 4. Бизнес-требования
 
@@ -60,7 +45,7 @@
 | UC-06 | Работа с REST API книг | Внешний клиент API |
 | UC-07 | Управление категориями | Администратор / внешний клиент |
 
-Диаграмма use cases: [`../Testing/UseCases.puml`](UseCases.puml).
+Диаграмма use cases: [`Materials/UseCases.puml`](Materials/UseCases.puml).
 Упрощённое представление:
 
 ```mermaid
@@ -118,7 +103,7 @@ flowchart LR
 | FR-21 | Кэширование списка и инвалидация после изменений | P2 |
 | FR-22 | Логирование запросов с не-2xx статусом | P2 |
 
-Полные критерии приёмки — в [`../Testing/Requirements.md`](Requirements.md).
+Полные критерии приёмки – в [`Materials/Requirements.md`](Materials/Requirements.md).
 
 ## 7. Нефункциональные требования
 
@@ -137,23 +122,23 @@ flowchart LR
 
 ## 8. Верификация требований
 
-Методы: **UT** — модульный тест, **IT** — интеграционный, **ST** — сценарный,
-**CR** — код-ревью, **MT** — ручной, **LT** — нагрузочный, **CV** — покрытие.
+Методы: **UT** – модульный тест, **IT** – интеграционный, **ST** – сценарный,
+**CR** – код-ревью, **MT** – ручной, **LT** – нагрузочный, **CV** – покрытие.
 
-Для каждого требования в [`../Testing/Requirements.md`](Requirements.md)
+Для каждого требования в [`Materials/Requirements.md`](Materials/Requirements.md)
 указан конкретный тест или артефакт. Сводка:
 
 | Группа | Способ проверки | Результат |
 |---|---|---|
 | BR-01…BR-06 | UT/IT/ST/CR/CV | Пройдено, кроме ограничений из ISSUES |
-| UC-01…UC-07 | UT/IT/ST/CR/MT | Пройдено, E2E с Keycloak — вне CI |
+| UC-01…UC-07 | UT/IT/ST/CR/MT | Пройдено, E2E с Keycloak – вне CI |
 | FR-01…FR-22 | UT/IT/ST/CR | Пройдено; часть требований имеет дефекты |
 | NFR-01…NFR-10 | LT/CR/UT/IT/CV/MT | Частично: NFR-02, NFR-03, NFR-09 не пройдены |
 
 **Как сверялось с приложением.** Использовались модульные тесты контроллеров,
 Razor Pages и сервисов; интеграционные тесты EF Core/SQLite; сценарные HTTP-тесты
 на `TestServer`. Полный E2E с Keycloak/PostgreSQL не запускался из-за отсутствия
-Docker в окружении — это ограничение зафиксировано в документации.
+Docker в окружении – это ограничение зафиксировано в документации.
 
 ### Переформулированные требования
 
@@ -167,7 +152,8 @@ Docker в окружении — это ограничение зафиксир�
 
 ## 9. Дефекты, выявленные при верификации
 
-Полный реестр — в [`../../ISSUES.md`](../ISSUES.md).
+Полный реестр – в [`ISSUES.md`](../ISSUES.md). Всего 15 дефектов: 11 выявлены
+при верификации ЛР №1, ещё 4 UI-дефекта – при проверке совместимости ЛР №4.
 
 | ID | Приоритет | Кратко | Требование |
 |---|---|---|---|
@@ -177,17 +163,21 @@ Docker в окружении — это ограничение зафиксир�
 | ISSUE-004 | High | Проверяется только расширение файла | NFR-03 |
 | ISSUE-005 | Medium | Корзина меняется через GET без antiforgery | NFR-02 |
 | ISSUE-006 | Medium | Нет ограничения размера файла | NFR-03 |
-| ISSUE-007 | Low | Выход за последнюю страницу — 200 с `successfull=false` | FR-13 |
+| ISSUE-007 | Low | Выход за последнюю страницу – 200 с `successfull=false` | FR-13 |
 | ISSUE-008 | Low | `PUT /api/books` не проверяет `Description` | FR-16 |
-| ISSUE-009 | Medium | Главная страница — демо-страница лабораторной | NFR-06 |
+| ISSUE-009 | Medium | Главная страница – демо-страница лабораторной | NFR-06 |
 | ISSUE-010 | Low | Дублирование пагинации | NFR-05 |
 | ISSUE-011 | High | Пароль PostgreSQL в открытом виде в `appsettings.json` | NFR-02 |
+| ISSUE-012 | Low | Логотип не ведёт на главную (`href="#"`) | NFR-06 |
+| ISSUE-013 | Low | Пагинатор выходит за экран на 360 px | NFR-06 |
+| ISSUE-014 | Low | Нет явной ссылки на favicon | NFR-06 |
+| ISSUE-015 | Low | `<title>` страниц каталога – «Index» | NFR-06 |
 
 ## 10. Жизненный цикл сущности
 
-Выбрана карточка книги `Book`: начальное состояние — создание, конечное —
+Выбрана карточка книги `Book`: начальное состояние – создание, конечное –
 удаление. Диаграмма и таблица переходов T1–T9:
-[`../Testing/StateDiagram.md`](StateDiagram.md).
+[`Materials/StateDiagram.md`](Materials/StateDiagram.md).
 
 ```mermaid
 stateDiagram-v2
@@ -211,7 +201,7 @@ dotnet run --project WEB_453502_ARESHCHANKA.API --launch-profile https
 dotnet run --project WEB_453502_ARESHCHANKA.UI --launch-profile https
 ```
 
-Подробная инструкция — в корневом [`README.md`](../README.md).
+Подробная инструкция – в корневом [`README.md`](../README.md).
 
 ## 12. Выводы
 
@@ -226,9 +216,9 @@ dotnet run --project WEB_453502_ARESHCHANKA.UI --launch-profile https
 
 ## 13. Документы
 
-- [`README.md`](../README.md) — описание проекта.
-- [`../Testing/Requirements.md`](Requirements.md) — полная спецификация
+- [`README.md`](../README.md) – описание проекта.
+- [`Materials/Requirements.md`](Materials/Requirements.md) – полная спецификация
   и верификация.
-- [`../Testing/StateDiagram.md`](StateDiagram.md) — состояния и переходы.
-- [`../Testing/UseCases.puml`](UseCases.puml) — use case диаграмма.
-- [`../../ISSUES.md`](../ISSUES.md) — дефекты.
+- [`Materials/StateDiagram.md`](Materials/StateDiagram.md) – состояния и переходы.
+- [`Materials/UseCases.puml`](Materials/UseCases.puml) – use case диаграмма.
+- [`ISSUES.md`](../ISSUES.md) – дефекты.

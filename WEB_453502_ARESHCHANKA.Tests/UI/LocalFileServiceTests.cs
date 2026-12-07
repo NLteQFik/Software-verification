@@ -26,13 +26,10 @@ public sealed class LocalFileServiceTests : IDisposable
     [Trait("Requirement", "FR-19")]
     public async Task SaveFileAsync_ValidImage_SavesAndReturnsRelativeUrl()
     {
-        // Arrange
         var file = TestFormFactory.CreateFile("avatar.png", "image/png");
 
-        // Act
         var url = await _service.SaveFileAsync(file);
 
-        // Assert
         Assert.StartsWith("/images/", url);
         var fileName = Path.GetFileName(url);
         Assert.True(File.Exists(Path.Combine(_webRoot, "images", fileName)));
@@ -42,10 +39,8 @@ public sealed class LocalFileServiceTests : IDisposable
     [Trait("Requirement", "FR-19")]
     public async Task SaveFileAsync_EmptyFile_ThrowsInvalidDataException()
     {
-        // Arrange
         var file = TestFormFactory.CreateFile("empty.png", content: Array.Empty<byte>());
 
-        // Act & Assert
         await Assert.ThrowsAsync<InvalidDataException>(
             () => _service.SaveFileAsync(file));
     }
@@ -56,10 +51,8 @@ public sealed class LocalFileServiceTests : IDisposable
     [Trait("Requirement", "FR-19")]
     public async Task SaveFileAsync_DisallowedExtension_ThrowsInvalidDataException(string fileName)
     {
-        // Arrange
         var file = TestFormFactory.CreateFile(fileName);
 
-        // Act & Assert
         await Assert.ThrowsAsync<InvalidDataException>(
             () => _service.SaveFileAsync(file));
     }

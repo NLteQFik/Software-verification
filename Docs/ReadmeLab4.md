@@ -1,9 +1,4 @@
-# Лабораторная работа №4. Совместимость, API, безопасность и UI-автоматизация
-
-**Проект:** `WEB_453502_ARESHCHANKA` (BookStore).
-**Дисциплина:** «Тестирование программного обеспечения».
-**Выполнил:** студент группы WEB-453502, Арещенко.
-**Дата:** декабрь 2026.
+# Лабораторная работа №4
 
 ## 1. Цель работы
 
@@ -13,7 +8,7 @@ Postman, выполнить базовые проверки безопаснос
 
 ## 2. Что сделано
 
-1. **Вёрстка и совместимость:** 12 прогонов (Chromium, Firefox, WebKit ×
+1. **Вёрстка и совместимость:** 16 прогонов (Chromium, Firefox, Edge, WebKit ×
    360/768/1280 + iPhone 13), 19 проверок на прогон.
 2. **API:** Postman-коллекция из 25 запросов и 44 assertions, запуск через Newman
    с HTML-отчётом.
@@ -42,8 +37,8 @@ Postman, выполнить базовые проверки безопаснос
 | Failed requests | 0 |
 | Mobile emulation | ✅ (кроме логотипа) |
 
-Подробная матрица — [`Compatibility.md`](Compatibility.md).
-Скриншоты — `Evidence/Lab4/compat_*.png`, JSON — `Evidence/Lab4/compatibility-results.json`.
+Подробная матрица – [`Compatibility.md`](Materials/Compatibility.md).
+Скриншоты – `Materials/Evidence/Lab4/compat_*.png`, JSON – `Materials/Evidence/Lab4/compatibility-results.json`.
 
 **Найденные дефекты вёрстки:** D-12 (логотип), D-13 (пагинатор на 360 px),
 D-14 (favicon-link), D-15 (`<title>Index`).
@@ -54,9 +49,9 @@ D-14 (favicon-link), D-15 (`<title>Index`).
 - 25 запросов, 44 assertions, **0 failed**, среднее время 26 мс.
 - Проверены: логин, список/фильтр/пагинация, CRUD книг, CRUD категорий, 401/403/404,
   валидация, связывание токена и `bookId`.
-- HTML-отчёт: `Evidence/Lab4/postman-report.html` / `postman-report.png`.
+- HTML-отчёт: `Materials/Evidence/Lab4/postman-report.html` / `postman-report.png`.
 
-Подробно — [`ApiTesting.md`](ApiTesting.md).
+Подробно – [`ApiTesting.md`](Materials/ApiTesting.md).
 
 ## 5. Безопасность
 
@@ -72,7 +67,7 @@ D-14 (favicon-link), D-15 (`<title>Index`).
 | CSRF в корзине | ❌ ISSUE-005 |
 | Секрет в appsettings | ❌ ISSUE-011 |
 
-Подробно — [`Security.md`](Security.md).
+Подробно – [`Security.md`](Materials/Security.md).
 
 ## 6. UI-автоматизация
 
@@ -80,9 +75,9 @@ D-14 (favicon-link), D-15 (`<title>Index`).
 - 17/17 тестов пройдены.
 - Каждый тест создаёт свои данные, корзина очищается, используются явные ожидания.
 - При падении сохраняется `*_failure.png`.
-- Результаты: `Evidence/Lab4/ui-results.json`, скриншоты `Evidence/Lab4/ui/*.png`.
+- Результаты: `Materials/Evidence/Lab4/ui-results.json`, скриншоты `Materials/Evidence/Lab4/ui/*.png`.
 
-Подробно — [`Automation.md`](Automation.md).
+Подробно – [`Automation.md`](Materials/Automation.md).
 
 ## 7. Итоги
 
@@ -96,9 +91,9 @@ D-14 (favicon-link), D-15 (`<title>Index`).
 
 ## 8. Документы
 
-- [`Compatibility.md`](Compatibility.md) — матрица «проверка × браузер».
-- [`ApiTesting.md`](ApiTesting.md) — коллекция и результаты.
-- [`Security.md`](Security.md) — проверки безопасности.
-- [`Automation.md`](Automation.md) — Page Object и автотесты.
-- [`../Lab3/Defects.md`](Defects.md) — дефекты.
+- [`Compatibility.md`](Materials/Compatibility.md) – матрица «проверка × браузер».
+- [`ApiTesting.md`](Materials/ApiTesting.md) – коллекция и результаты.
+- [`Security.md`](Materials/Security.md) – проверки безопасности.
+- [`Automation.md`](Materials/Automation.md) – Page Object и автотесты.
+- [`Materials/Defects.md`](Materials/Defects.md) – дефекты.
 

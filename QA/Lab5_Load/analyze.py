@@ -4,11 +4,12 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-EVIDENCE = Path("Docs/Evidence/Lab5")
+EVIDENCE = Path("Docs/Materials/Evidence/Lab5")
 profiles = [
     ("baseline", 1, EVIDENCE / "baseline_stats.csv"),
     ("load20", 20, EVIDENCE / "load_stats.csv"),
     ("stress40", 40, EVIDENCE / "stress_40_stats.csv"),
+    ("stress50", 50, EVIDENCE / "stress_50_stats.csv"),
     ("stress80", 80, EVIDENCE / "stress_80_stats.csv"),
     ("stress120", 120, EVIDENCE / "stress_120_stats.csv"),
     ("stress200", 200, EVIDENCE / "stress_200_stats.csv"),

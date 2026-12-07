@@ -12,13 +12,11 @@ public sealed class GetAllBooksTests
     [Trait("Requirement", "FR-02")]
     public async Task Handler_DefaultRequest_ReturnsFirstPageWithThreeBooks()
     {
-        // Arrange
         using var database = SqliteTestDatabase.Create();
         var category = database.AddCategory();
         database.AddBooks(7, category);
         var cache = TestCache.Create();
 
-        // Act
         var result = await GetAllBooks.Handler(
             database.Context,
             cache,
@@ -27,7 +25,6 @@ public sealed class GetAllBooksTests
             pageSize: 3,
             CancellationToken.None);
 
-        // Assert
         var ok = Assert.IsType<Ok<ResponseData<ListModel<Book>>>>(result);
         Assert.True(ok.Value!.Successfull);
         Assert.Equal(3, ok.Value.Data!.Items.Count);
@@ -39,7 +36,6 @@ public sealed class GetAllBooksTests
     [Trait("Requirement", "FR-03")]
     public async Task Handler_WithCategoryFilter_ReturnsOnlyMatchingBooks()
     {
-        // Arrange
         using var database = SqliteTestDatabase.Create();
         var fantasy = database.AddCategory("Фантастика", "fantasy");
         var detective = database.AddCategory("Детектив", "detective");
@@ -47,7 +43,6 @@ public sealed class GetAllBooksTests
         database.AddBooks(3, detective, "Detective");
         var cache = TestCache.Create();
 
-        // Act
         var result = await GetAllBooks.Handler(
             database.Context,
             cache,
@@ -56,7 +51,6 @@ public sealed class GetAllBooksTests
             pageSize: 10,
             CancellationToken.None);
 
-        // Assert
         var ok = Assert.IsType<Ok<ResponseData<ListModel<Book>>>>(result);
         Assert.All(ok.Value!.Data!.Items, book => Assert.Equal(fantasy.Id, book.CategoryId));
         Assert.Equal(4, ok.Value.Data.Items.Count);
@@ -71,13 +65,11 @@ public sealed class GetAllBooksTests
         int requestedPage,
         int expectedPage)
     {
-        // Arrange
         using var database = SqliteTestDatabase.Create();
         var category = database.AddCategory();
         database.AddBooks(5, category);
         var cache = TestCache.Create();
 
-        // Act
         var result = await GetAllBooks.Handler(
             database.Context,
             cache,
@@ -86,7 +78,6 @@ public sealed class GetAllBooksTests
             pageSize: 3,
             CancellationToken.None);
 
-        // Assert
         var ok = Assert.IsType<Ok<ResponseData<ListModel<Book>>>>(result);
         Assert.Equal(expectedPage, ok.Value!.Data!.CurrentPage);
     }
@@ -99,13 +90,11 @@ public sealed class GetAllBooksTests
         int requestedPageSize,
         int expectedCount)
     {
-        // Arrange
         using var database = SqliteTestDatabase.Create();
         var category = database.AddCategory();
         database.AddBooks(25, category);
         var cache = TestCache.Create();
 
-        // Act
         var result = await GetAllBooks.Handler(
             database.Context,
             cache,
@@ -114,7 +103,6 @@ public sealed class GetAllBooksTests
             pageSize: requestedPageSize,
             CancellationToken.None);
 
-        // Assert
         var ok = Assert.IsType<Ok<ResponseData<ListModel<Book>>>>(result);
         Assert.Equal(expectedCount, ok.Value!.Data!.Items.Count);
     }
@@ -123,13 +111,11 @@ public sealed class GetAllBooksTests
     [Trait("Requirement", "FR-13")]
     public async Task Handler_PageBeyondLast_ReturnsUnsuccessfulResponse()
     {
-        // Arrange
         using var database = SqliteTestDatabase.Create();
         var category = database.AddCategory();
         database.AddBooks(7, category);
         var cache = TestCache.Create();
 
-        // Act
         var result = await GetAllBooks.Handler(
             database.Context,
             cache,
@@ -138,7 +124,6 @@ public sealed class GetAllBooksTests
             pageSize: 3,
             CancellationToken.None);
 
-        // Assert
         var ok = Assert.IsType<Ok<ResponseData<ListModel<Book>>>>(result);
         Assert.False(ok.Value!.Successfull);
         Assert.NotNull(ok.Value.ErrorMessage);
@@ -148,13 +133,11 @@ public sealed class GetAllBooksTests
     [Trait("Requirement", "FR-03")]
     public async Task Handler_UnknownCategory_ReturnsEmptySuccessfulPage()
     {
-        // Arrange
         using var database = SqliteTestDatabase.Create();
         var category = database.AddCategory();
         database.AddBooks(3, category);
         var cache = TestCache.Create();
 
-        // Act
         var result = await GetAllBooks.Handler(
             database.Context,
             cache,
@@ -163,7 +146,6 @@ public sealed class GetAllBooksTests
             pageSize: 3,
             CancellationToken.None);
 
-        // Assert
         var ok = Assert.IsType<Ok<ResponseData<ListModel<Book>>>>(result);
         Assert.True(ok.Value!.Successfull);
         Assert.Empty(ok.Value.Data!.Items);
@@ -174,11 +156,9 @@ public sealed class GetAllBooksTests
     [Trait("Requirement", "FR-02")]
     public async Task Handler_EmptyDatabase_ReturnsEmptyPage()
     {
-        // Arrange
         using var database = SqliteTestDatabase.Create();
         var cache = TestCache.Create();
 
-        // Act
         var result = await GetAllBooks.Handler(
             database.Context,
             cache,
@@ -187,7 +167,6 @@ public sealed class GetAllBooksTests
             pageSize: 3,
             CancellationToken.None);
 
-        // Assert
         var ok = Assert.IsType<Ok<ResponseData<ListModel<Book>>>>(result);
         Assert.True(ok.Value!.Successfull);
         Assert.Empty(ok.Value.Data!.Items);

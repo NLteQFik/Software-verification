@@ -33,17 +33,14 @@ public sealed class KeycloakTokenAccessorTests
     [Trait("Requirement", "FR-19")]
     public async Task SetAuthorizationHeaderAsync_ClientToken_SetsBearerHeader()
     {
-        // Arrange
         var handler = new StubHttpMessageHandler(
             HttpStatusCode.OK,
             """{"access_token":"client-token"}""");
         var accessor = CreateAccessor(handler);
         var target = new HttpClient();
 
-        // Act
         await accessor.SetAuthorizationHeaderAsync(target, isClient: true);
 
-        // Assert
         Assert.Equal("Bearer", target.DefaultRequestHeaders.Authorization!.Scheme);
         Assert.Equal("client-token", target.DefaultRequestHeaders.Authorization.Parameter);
     }
@@ -52,11 +49,9 @@ public sealed class KeycloakTokenAccessorTests
     [Trait("Requirement", "FR-19")]
     public async Task SetAuthorizationHeaderAsync_ClientTokenError_ThrowsHttpRequestException()
     {
-        // Arrange
         var handler = new StubHttpMessageHandler(HttpStatusCode.BadRequest);
         var accessor = CreateAccessor(handler);
 
-        // Act & Assert
         await Assert.ThrowsAsync<HttpRequestException>(
             () => accessor.SetAuthorizationHeaderAsync(new HttpClient(), isClient: true));
     }
@@ -65,11 +60,9 @@ public sealed class KeycloakTokenAccessorTests
     [Trait("Requirement", "FR-19")]
     public async Task SetAuthorizationHeaderAsync_MissingAccessToken_ThrowsHttpRequestException()
     {
-        // Arrange
         var handler = new StubHttpMessageHandler(HttpStatusCode.OK, "{}");
         var accessor = CreateAccessor(handler);
 
-        // Act & Assert
         await Assert.ThrowsAsync<HttpRequestException>(
             () => accessor.SetAuthorizationHeaderAsync(new HttpClient(), isClient: true));
     }
@@ -78,15 +71,12 @@ public sealed class KeycloakTokenAccessorTests
     [Trait("Requirement", "FR-19")]
     public async Task SetAuthorizationHeaderAsync_AnonymousUser_DoesNotSetHeader()
     {
-        // Arrange
         var handler = new StubHttpMessageHandler(HttpStatusCode.OK);
         var accessor = CreateAccessor(handler);
         var target = new HttpClient();
 
-        // Act
         await accessor.SetAuthorizationHeaderAsync(target, isClient: false);
 
-        // Assert
         Assert.Null(target.DefaultRequestHeaders.Authorization);
         Assert.Empty(handler.Requests);
     }
@@ -95,7 +85,6 @@ public sealed class KeycloakTokenAccessorTests
     [Trait("Requirement", "FR-19")]
     public async Task SetAuthorizationHeaderAsync_AuthenticatedUser_SetsUserToken()
     {
-        // Arrange
         var properties = new AuthenticationProperties();
         properties.StoreTokens(new[]
         {
@@ -120,10 +109,8 @@ public sealed class KeycloakTokenAccessorTests
             new HttpContextAccessor { HttpContext = context });
         var target = new HttpClient();
 
-        // Act
         await accessor.SetAuthorizationHeaderAsync(target, isClient: false);
 
-        // Assert
         Assert.Equal("user-token", target.DefaultRequestHeaders.Authorization!.Parameter);
     }
 }

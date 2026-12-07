@@ -119,7 +119,7 @@ namespace WEB_453502_ARESHCHANKA.API.Data
                 {
                     Name = "Краткая история времени",
                     Author = "Стивен Хокинг",
-                    Description = "От Большого взрыва до чёрных дыр — просто о сложном.",
+                    Description = "От Большого взрыва до чёрных дыр – просто о сложном.",
                     Price = 25.00m,
                     Image = $"{apiUri}/Images/time.jpg",
                     MimeType = "image/jpeg",

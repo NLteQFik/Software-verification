@@ -1,9 +1,4 @@
-# Лабораторная работа №3. План тестирования, чек-лист, тест-кейсы и дефекты
-
-**Проект:** `WEB_453502_ARESHCHANKA` (BookStore).
-**Дисциплина:** «Тестирование программного обеспечения».
-**Выполнил:** студент группы WEB-453502, Арещенко.
-**Дата:** декабрь 2026.
+# Лабораторная работа №3
 
 ## 1. Цель работы
 
@@ -13,16 +8,16 @@
 
 ## 2. Что сделано
 
-1. Составлен [`TestPlan.md`](TestPlan.md): цель, области тестирования и
+1. Составлен [`TestPlan.md`](Materials/TestPlan.md): цель, области тестирования и
    исключения, стратегия, критерии, метрики.
-2. Составлен [`Checklist.md`](Checklist.md) — 22 FR, сгруппированные по модулям,
+2. Составлен [`Checklist.md`](Materials/Checklist.md) – 22 FR, сгруппированные по модулям,
    с позитивными и негативными проверками.
-3. Разработано **34 тест-кейса** в [`TestCases.md`](TestCases.md) с атрибутами:
+3. Разработано **34 тест-кейса** в [`TestCases.md`](Materials/TestCases.md) с атрибутами:
    ID, приоритет, требование, модуль, заглавие, исходные данные, шаги,
    ожидаемый результат.
-4. Тест-кейсы выполнены. Результаты и скриншоты — в
-   [`TestExecution.md`](TestExecution.md) и `Evidence/`.
-5. Найдено и описано **15 дефектов** в [`Defects.md`](Defects.md), включая
+4. Тест-кейсы выполнены. Результаты и скриншоты – в
+   [`TestExecution.md`](Materials/TestExecution.md) и `Materials/Evidence/Lab3/`.
+5. Найдено и описано **15 дефектов** в [`Defects.md`](Materials/Defects.md), включая
    важность, срочность, воспроизводимость, симптом и обходной путь.
 
 ## 3. План тестирования (кратко)
@@ -30,7 +25,7 @@
 - **Цель:** проверить соответствие FR/NFR, найти дефекты, собрать доказательства.
 - **Тестируется:** каталог, корзина, админка, API книг/категорий, роли, загрузка
   файлов, логирование, UI-совместимость, нагрузка.
-- **Не тестируется:** полный E2E с Keycloak/PostgreSQL, Redis, Blazor, оплата —
+- **Не тестируется:** полный E2E с Keycloak/PostgreSQL, Redis, оплата –
   из-за отсутствия Docker/Keycloak и отсутствия функции.
 - **Уровни:** модульный, интеграционный, сценарный (ЛР №2), системный ручной,
   UI (Playwright), API (Postman/Newman), безопасность, нагрузка (Locust).
@@ -39,7 +34,7 @@
   - приостановка: TestHost недоступен / >20 % кейсов заблокированы;
   - возобновление: причина устранена, smoke повторён;
   - завершение: выполнение ≥95 %, pass ≥85 %, покрытие требований 100 %,
-    покрытие кода ≥70 %, 3 браузера, нагрузка 20 users p95 ≤500 мс.
+    покрытие кода ≥70 %, 3+ браузера, нагрузка 50 users p95 ≤500 мс.
 - **Формулы метрик:**
   - `Passed / Executed × 100`;
   - `Executed / Planned × 100`;
@@ -65,12 +60,12 @@
 | Набор | Результат |
 |---|---|
 | UI Playwright | 17/17 passed |
-| API Python | 25/30 passed; 5 падений — дефекты ISSUE-003/004/007/008 |
+| API Python | 25/30 passed; 5 падений – дефекты ISSUE-003/004/007/008 |
 | Security | 13/13 passed |
 | Postman/Newman | 25 запросов, 44 assertions, 0 failed |
-| Compatibility | 12 прогонов (3 браузера × 4 режима), 2 дефекта вёрстки |
-| Load | 9 профилей, 0 ошибок до 1600 users; деградация после 800 |
-| Статический анализ | `dotnet format` — 0 нарушений после исправления |
+| Compatibility | 16 прогонов (4 браузера × 4 режима), 3 замечания вёрстки |
+| Load | 10 профилей, 0 ошибок до 1600 users; деградация после 800 |
+| Статический анализ | `dotnet format` – 0 нарушений после исправления |
 
 ## 5. Найденные дефекты (кратко)
 
@@ -82,34 +77,34 @@
 | D-04 | Проверяется только расширение файла | Major | NFR-03 |
 | D-05 | Корзина меняется через GET без CSRF | Major | NFR-02 |
 | D-06 | Нет лимита размера файла | Minor | NFR-03 |
-| D-07 | Выход за последнюю страницу — 200 + false | Minor | FR-13 |
+| D-07 | Выход за последнюю страницу – 200 + false | Minor | FR-13 |
 | D-08 | `PUT` принимает пустой `Description` | Minor | FR-16 |
-| D-09 | Главная — демо-страница лабораторной | Major | NFR-06 |
+| D-09 | Главная – демо-страница лабораторной | Major | NFR-06 |
 | D-10 | Дублирование пагинации | Minor | NFR-05 |
 | D-11 | Пароль БД в открытом виде | Critical | NFR-02 |
 | D-12 | Логотип не ведёт на главную | Minor | NFR-06 |
 | D-13 | Пагинатор выходит за экран на 360 px | Minor | NFR-06 |
 | D-14 | Нет `<link rel="icon">` | Trivial | NFR-06 |
-| D-15 | `<title>` — «Index» | Trivial | NFR-06 |
+| D-15 | `<title>` – «Index» | Trivial | NFR-06 |
 
-Подробные отчёты — [`Defects.md`](Defects.md).
+Подробные отчёты – [`Defects.md`](Materials/Defects.md).
 
 ## 6. Доказательства
 
-- `Evidence/Lab3/ui/` — 17 скриншотов UI-тестов.
-- `Evidence/Lab3/ui-results.json` — результаты UI.
-- `Evidence/Lab3/api-results.json`, `Evidence/Lab3/api-report.html`, `Evidence/Lab3/api-report.png` —
+- `Materials/Evidence/Lab3/ui/` – 17 скриншотов UI-тестов.
+- `Materials/Evidence/Lab3/ui-results.json` – результаты UI.
+- `Materials/Evidence/Lab3/api-results.json`, `Materials/Evidence/Lab3/api-report.html`, `Materials/Evidence/Lab3/api-report.png` –
   API-тесты.
-- `Evidence/Lab3/ajax-partial.html` — AJAX-фрагмент.
-- `Evidence/Lab4/postman-report.html` / `.png` — Postman/Newman.
-- `Evidence/Lab4/security-results.json`, `Evidence/Lab4/security-log.txt` — безопасность и
+- `Materials/Evidence/Lab3/ajax-partial.html` – AJAX-фрагмент.
+- `Materials/Evidence/Lab4/postman-report.html` / `.png` – Postman/Newman.
+- `Materials/Evidence/Lab4/security-results.json`, `Materials/Evidence/Lab4/security-log.txt` – безопасность и
   логирование.
-- `Evidence/Lab4/compatibility-results.json`, `compat_*.png` — совместимость.
-- `Evidence/Lab5/load-chart.png`, `load-summary.json`, `stress_*` — нагрузка.
+- `Materials/Evidence/Lab4/compatibility-results.json`, `Materials/Evidence/Lab4/compat_*.png` – совместимость.
+- `Materials/Evidence/Lab5/load-chart.png`, `load-summary.json`, `stress_*` – нагрузка.
 
 ## 7. Выводы
 
-- Все 22 FR покрыты чек-листом и тест-кейсами; P0-требования — несколькими
+- Все 22 FR покрыты чек-листом и тест-кейсами; P0-требования – несколькими
   позитивными и негативными проверками.
 - 4 тест-кейса выявили дефекты; 1 заблокирован отсутствием Keycloak.
 - Наиболее рискованные зоны: удаление категорий (Critical), безопасность
@@ -118,8 +113,8 @@
 
 ## 8. Документы
 
-- [`TestPlan.md`](TestPlan.md) — полный план.
-- [`Checklist.md`](Checklist.md) — чек-лист.
-- [`TestCases.md`](TestCases.md) — 34 тест-кейса.
-- [`TestExecution.md`](TestExecution.md) — выполнение и доказательства.
-- [`Defects.md`](Defects.md) — дефекты.
+- [`TestPlan.md`](Materials/TestPlan.md) – полный план.
+- [`Checklist.md`](Materials/Checklist.md) – чек-лист.
+- [`TestCases.md`](Materials/TestCases.md) – 34 тест-кейса.
+- [`TestExecution.md`](Materials/TestExecution.md) – выполнение и доказательства.
+- [`Defects.md`](Materials/Defects.md) – дефекты.

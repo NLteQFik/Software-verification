@@ -18,7 +18,7 @@ namespace WEB_453502_ARESHCHANKA.API.Features
                 app.MapGet("/api/books/{category:alpha?}", Handler)
                     .WithName("GetAllBooks")
                     .WithTags("Books")
-                    .AllowAnonymous();
+                    .RequireAuthorization();
             }
         }
 

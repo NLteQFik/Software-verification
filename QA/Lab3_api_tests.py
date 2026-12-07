@@ -7,7 +7,7 @@ from pathlib import Path
 import requests
 
 BASE_URL = "http://127.0.0.1:7010"
-EVIDENCE = Path("Docs/Evidence/Lab3")
+EVIDENCE = Path("Docs/Materials/Evidence/Lab3")
 EVIDENCE.mkdir(parents=True, exist_ok=True)
 
 results = []
@@ -68,7 +68,6 @@ def main():
     user_session = requests.Session()
     user_session.headers.update({"Authorization": f"Bearer {user}"})
 
-    # FR-01, FR-13: защита и список книг
     r = session.get(f"{BASE_URL}/api/books", params={"pageNo": 1, "pageSize": 3}, timeout=10)
     body = r.json()
     record("API-01", "Список книг с авторизацией", "FR-01, FR-13", "GET", "/api/books?pageNo=1&pageSize=3", 200, r,
@@ -98,14 +97,12 @@ def main():
            False,
            "Ожидался 404/400 по REST, фактически 200 successfull=false (ISSUE-007)")
 
-    # FR-14
     r = session.get(f"{BASE_URL}/api/books/1", timeout=10)
     record("API-07", "Книга по Id", "FR-14", "GET", "/api/books/1", 200, r, r.json().get("id") == 1)
 
     r = session.get(f"{BASE_URL}/api/books/999999", timeout=10)
     record("API-08", "Несуществующая книга", "FR-14", "GET", "/api/books/999999", 404, r)
 
-    # FR-15
     created_name = f"API test book {int(time.time())}"
     r = create_book(session, created_name)
     created_id = r.json().get("id") if r.status_code == 201 else None
@@ -165,7 +162,6 @@ def main():
     r = session.delete(f"{BASE_URL}/api/books/999999", timeout=10)
     record("API-17", "Повторное удаление книги", "FR-17", "DELETE", "/api/books/999999", 404, r)
 
-    # FR-20: роли
     r = user_session.post(
         f"{BASE_URL}/api/books",
         files={"book": (None, json.dumps({"Name": "Forbidden", "Author": "User", "Description": "Forbidden", "Price": 1, "CategoryId": 1}))},
@@ -180,7 +176,6 @@ def main():
     )
     record("API-19", "Создание книги без авторизации", "FR-20", "POST", "/api/books", 401, r)
 
-    # FR-18: категории
     r = session.get(f"{BASE_URL}/api/categories", timeout=10)
     record("API-20", "Список категорий", "FR-18", "GET", "/api/categories", 200, r,
            isinstance(r.json(), list) and len(r.json()) >= 7)
@@ -211,7 +206,6 @@ def main():
     r = session.get(f"{BASE_URL}/api/categories/{category_id}", timeout=10)
     record("API-25", "Несуществующая категория", "FR-18", "GET", f"/api/categories/{category_id}", 404, r)
 
-    # FR-16 / ISSUE-008: пустое описание при PUT
     r = session.put(
         f"{BASE_URL}/api/books/1",
         files={"book": (None, json.dumps({"Id": 1, "Name": "1984", "Author": "Джордж Оруэлл", "Description": "", "Price": 15.99, "CategoryId": 1}))},
@@ -220,7 +214,6 @@ def main():
     record("API-26", "PUT с пустым Description", "FR-16", "PUT", "/api/books/1", 400, r,
            False, "Фактически 204: описание не валидируется (ISSUE-008)")
 
-    # NFR-03 / ISSUE-004: файл с расширением .jpg, но не изображение
     fake_image = ("fake.jpg", b"this is not an image", "image/jpeg")
     r = session.post(
         f"{BASE_URL}/api/books",
@@ -239,7 +232,6 @@ def main():
     r = session.get(f"{BASE_URL}/api/does-not-exist", timeout=10)
     record("API-28", "Несуществующий endpoint", "NFR-04", "GET", "/api/does-not-exist", 404, r)
 
-    # NFR-09 / ISSUE-003: удаление категории с книгами не должно удалять книги
     category_name = f"Cascade category {int(time.time())}"
     r = session.post(
         f"{BASE_URL}/api/categories",
@@ -292,7 +284,7 @@ def render_html(summary):
         )
 
     html = f"""<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><title>API test report — Lab 3</title>
+<html lang="ru"><head><meta charset="utf-8"><title>API test report – Lab 3</title>
 <style>
 body {{ font-family: Arial, sans-serif; margin: 24px; }}
 table {{ border-collapse: collapse; width: 100%; font-size: 13px; }}
@@ -302,7 +294,7 @@ tr.pass td:nth-child(7) {{ color: #0a7a2f; font-weight: bold; }}
 tr.fail td:nth-child(7) {{ color: #b00020; font-weight: bold; }}
 code {{ white-space: pre-wrap; word-break: break-word; }}
 </style></head><body>
-<h1>API test report — Lab 3</h1>
+<h1>API test report – Lab 3</h1>
 <p>Generated: {summary['generatedAt']}<br>Base URL: {summary['baseUrl']}<br>
 Total: {summary['total']}, passed: {summary['passed']}, failed: {summary['failed']},
 pass rate: {summary['passRate']}%</p>

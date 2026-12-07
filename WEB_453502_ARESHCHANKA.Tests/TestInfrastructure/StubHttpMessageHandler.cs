@@ -2,10 +2,6 @@ using System.Net;
 
 namespace WEB_453502_ARESHCHANKA.Tests.TestInfrastructure;
 
-/// <summary>
-/// HTTP-заглушка уровня HttpMessageHandler: позволяет проверить,
-/// какие запросы формирует клиент, и вернуть подготовленный ответ.
-/// </summary>
 public sealed class StubHttpMessageHandler : HttpMessageHandler
 {
     private readonly Func<HttpRequestMessage, HttpResponseMessage> _responseFactory;

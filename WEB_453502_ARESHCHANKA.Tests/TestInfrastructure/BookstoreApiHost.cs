@@ -16,10 +16,6 @@ using WEB_453502_ARESHCHANKA.Domain.Entities;
 
 namespace WEB_453502_ARESHCHANKA.Tests.TestInfrastructure;
 
-/// <summary>
-/// Реальный HTTP-контур API на TestServer: те же endpoint-ы и middleware,
-/// что в production, но с SQLite вместо PostgreSQL, без Keycloak и Redis.
-/// </summary>
 public sealed class BookstoreApiHost : IAsyncDisposable
 {
     private readonly WebApplication _app;
@@ -138,7 +134,6 @@ public sealed class BookstoreApiHost : IAsyncDisposable
         }
         catch (IOException)
         {
-            // Временная папка будет очищена операционной системой.
         }
     }
 
@@ -153,7 +148,6 @@ public sealed class BookstoreApiHost : IAsyncDisposable
         }
         catch (IOException)
         {
-            // Временный файл будет очищен операционной системой.
         }
     }
 }

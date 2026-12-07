@@ -9,15 +9,11 @@ public sealed class MapIEndpointsExtensionsTests
     [Fact]
     public async Task MapIEndpoints_RegistersProductionEndpointClasses()
     {
-        // Arrange
         var builder = WebApplication.CreateBuilder();
         await using var app = builder.Build();
 
-        // Act
         app.MapIEndpoints();
 
-        // Assert: endpoint-ы зарегистрированы; перечисление Endpoints здесь не нужно
-        // и потребовало бы полного DI-контура API.
         var routeBuilder = (IEndpointRouteBuilder)app;
         Assert.NotEmpty(routeBuilder.DataSources);
     }

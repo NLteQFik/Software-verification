@@ -11,15 +11,12 @@ public sealed class CartViewComponentTests
     [Trait("Requirement", "FR-08")]
     public void Invoke_ReturnsViewWithCartModel()
     {
-        // Arrange
         var cart = new Cart();
         cart.AddToCart(new Book { Id = 1, Name = "Book", Price = 10 });
         var component = new CartViewComponent(cart);
 
-        // Act
         var result = component.Invoke();
 
-        // Assert
         var view = Assert.IsType<ViewViewComponentResult>(result);
         Assert.Same(cart, view.ViewData!.Model);
     }

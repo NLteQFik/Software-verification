@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="WEB_453502_ARESHCHANKA.API/WEB_453502_ARESHCHANKA.API.csproj" Id="37328e89-9fe6-4ee9-9ebc-f0e7b8ccbdec" />
   <Project Path="WEB_453502_ARESHCHANKA.Domain/WEB_453502_ARESHCHANKA.Domain.csproj" />
+  <Project Path="WEB_453502_ARESHCHANKA.TestHost/WEB_453502_ARESHCHANKA.TestHost.csproj" />
   <Project Path="WEB_453502_ARESHCHANKA.Tests/WEB_453502_ARESHCHANKA.Tests.csproj" />
   <Project Path="WEB_453502_ARESHCHANKA.UI/WEB_453502_ARESHCHANKA.UI.csproj" />
 </Solution>

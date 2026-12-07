@@ -10,7 +10,6 @@ public sealed class RequestLoggingMiddlewareTests
     [Trait("Requirement", "FR-22")]
     public async Task InvokeAsync_NonSuccessStatus_LogsUrlAndStatusCode()
     {
-        // Arrange
         var logger = new TestLogger<RequestLoggingMiddleware>();
         var middleware = new RequestLoggingMiddleware(
             context =>
@@ -24,10 +23,8 @@ public sealed class RequestLoggingMiddlewareTests
         httpContext.Request.Path = "/Catalog/missing";
         httpContext.Request.QueryString = new QueryString("?pageNo=2");
 
-        // Act
         await middleware.InvokeAsync(httpContext);
 
-        // Assert
         var entry = Assert.Single(logger.Entries);
         Assert.Contains("/Catalog/missing", entry.Message);
         Assert.Contains("pageNo=2", entry.Message);
@@ -38,7 +35,6 @@ public sealed class RequestLoggingMiddlewareTests
     [Trait("Requirement", "FR-22")]
     public async Task InvokeAsync_SuccessStatus_DoesNotLog()
     {
-        // Arrange
         var logger = new TestLogger<RequestLoggingMiddleware>();
         var middleware = new RequestLoggingMiddleware(
             context =>
@@ -48,10 +44,8 @@ public sealed class RequestLoggingMiddlewareTests
             },
             logger);
 
-        // Act
         await middleware.InvokeAsync(new DefaultHttpContext());
 
-        // Assert
         Assert.Empty(logger.Entries);
     }
 
@@ -59,7 +53,6 @@ public sealed class RequestLoggingMiddlewareTests
     [Trait("Requirement", "NFR-08")]
     public async Task InvokeAsync_ServerError_LogsAsInformation()
     {
-        // Arrange
         var logger = new TestLogger<RequestLoggingMiddleware>();
         var middleware = new RequestLoggingMiddleware(
             context =>
@@ -69,10 +62,8 @@ public sealed class RequestLoggingMiddlewareTests
             },
             logger);
 
-        // Act
         await middleware.InvokeAsync(new DefaultHttpContext());
 
-        // Assert
         var entry = Assert.Single(logger.Entries);
         Assert.Equal(Microsoft.Extensions.Logging.LogLevel.Information, entry.Level);
     }

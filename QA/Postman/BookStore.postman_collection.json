@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "b7e1f1a0-1e5d-4a7a-9a52-2026bookstore",
-    "name": "BookStore API — Lab 4",
+    "name": "BookStore API – Lab 4",
     "description": "Коллекция для проверки всех эндпоинтов BookStore: авторизация, книги, категории, негативные сценарии.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },

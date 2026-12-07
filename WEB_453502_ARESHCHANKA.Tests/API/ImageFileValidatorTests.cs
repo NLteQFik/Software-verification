@@ -14,13 +14,10 @@ public sealed class ImageFileValidatorTests
     [Trait("Requirement", "NFR-03")]
     public void IsValid_AllowedExtension_ReturnsTrue(string fileName)
     {
-        // Arrange
         var file = TestFormFactory.CreateFile(fileName);
 
-        // Act
         var result = ImageFileValidator.IsValid(file);
 
-        // Assert
         Assert.True(result);
     }
 
@@ -32,13 +29,10 @@ public sealed class ImageFileValidatorTests
     [Trait("Requirement", "NFR-03")]
     public void IsValid_DisallowedExtension_ReturnsFalse(string fileName)
     {
-        // Arrange
         var file = TestFormFactory.CreateFile(fileName);
 
-        // Act
         var result = ImageFileValidator.IsValid(file);
 
-        // Assert
         Assert.False(result);
     }
 
@@ -46,13 +40,10 @@ public sealed class ImageFileValidatorTests
     [Trait("Requirement", "NFR-03")]
     public void IsValid_EmptyFile_ReturnsFalse()
     {
-        // Arrange
         var file = TestFormFactory.CreateFile("empty.jpg", content: Array.Empty<byte>());
 
-        // Act
         var result = ImageFileValidator.IsValid(file);
 
-        // Assert
         Assert.False(result);
     }
 
@@ -66,13 +57,10 @@ public sealed class ImageFileValidatorTests
         string fileName,
         string expectedMimeType)
     {
-        // Arrange
         var file = TestFormFactory.CreateFile(fileName, contentType: string.Empty);
 
-        // Act
         var mimeType = ImageFileValidator.GetMimeType(file);
 
-        // Assert
         Assert.Equal(expectedMimeType, mimeType);
     }
 
@@ -80,13 +68,10 @@ public sealed class ImageFileValidatorTests
     [Trait("Requirement", "NFR-03")]
     public void GetMimeType_ProvidedContentType_ReturnsIt()
     {
-        // Arrange
         var file = TestFormFactory.CreateFile("photo.png", contentType: "image/x-custom");
 
-        // Act
         var mimeType = ImageFileValidator.GetMimeType(file);
 
-        // Assert
         Assert.Equal("image/x-custom", mimeType);
     }
 
@@ -94,13 +79,10 @@ public sealed class ImageFileValidatorTests
     [Trait("Requirement", "NFR-03")]
     public void GetMimeType_UnknownExtension_DefaultsToJpeg()
     {
-        // Arrange
         var file = TestFormFactory.CreateFile("photo.bmp", contentType: string.Empty);
 
-        // Act
         var mimeType = ImageFileValidator.GetMimeType(file);
 
-        // Assert
         Assert.Equal("image/jpeg", mimeType);
     }
 }

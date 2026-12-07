@@ -105,13 +105,10 @@ public sealed class PagerTagHelperTests
     [Trait("Requirement", "FR-02")]
     public void Process_OnePage_SuppressesOutput()
     {
-        // Arrange
         var (helper, output) = CreateHelper(1, 1);
 
-        // Act
         helper.Process(CreateContext(), output);
 
-        // Assert
         Assert.Null(output.TagName);
     }
 
@@ -119,13 +116,10 @@ public sealed class PagerTagHelperTests
     [Trait("Requirement", "FR-02")]
     public void Process_MultiplePages_RendersNavigationWithActivePage()
     {
-        // Arrange
         var (helper, output) = CreateHelper(3, 5);
 
-        // Act
         helper.Process(CreateContext(), output);
 
-        // Assert
         Assert.Equal("nav", output.TagName);
         var html = output.Content.GetContent();
         Assert.Contains("pagination", html);
@@ -137,13 +131,10 @@ public sealed class PagerTagHelperTests
     [Trait("Requirement", "FR-02")]
     public void Process_FirstPage_DisablesPreviousAndHidesEllipsis()
     {
-        // Arrange
         var (helper, output) = CreateHelper(1, 3);
 
-        // Act
         helper.Process(CreateContext(), output);
 
-        // Assert
         var html = output.Content.GetContent();
         Assert.Contains("disabled", html);
         Assert.DoesNotContain("pageNo=0", html);
@@ -153,13 +144,10 @@ public sealed class PagerTagHelperTests
     [Trait("Requirement", "FR-02")]
     public void Process_LastPage_DisablesNextAndHidesEllipsis()
     {
-        // Arrange
         var (helper, output) = CreateHelper(5, 5);
 
-        // Act
         helper.Process(CreateContext(), output);
 
-        // Assert
         var html = output.Content.GetContent();
         Assert.Contains("disabled", html);
         Assert.DoesNotContain("pageNo=6", html);
@@ -169,13 +157,10 @@ public sealed class PagerTagHelperTests
     [Trait("Requirement", "FR-02")]
     public void Process_MiddlePage_RendersBothEllipses()
     {
-        // Arrange
         var (helper, output) = CreateHelper(6, 10);
 
-        // Act
         helper.Process(CreateContext(), output);
 
-        // Assert
         var html = System.Net.WebUtility.HtmlDecode(output.Content.GetContent());
         Assert.Equal(2, html.Split('…').Length - 1);
     }
@@ -184,13 +169,10 @@ public sealed class PagerTagHelperTests
     [Trait("Requirement", "FR-02")]
     public void Process_CurrentPageOutOfRange_ClampsToLastPage()
     {
-        // Arrange
         var (helper, output) = CreateHelper(99, 5);
 
-        // Act
         helper.Process(CreateContext(), output);
 
-        // Assert
         var html = output.Content.GetContent();
         Assert.Contains(">5<", html);
     }
@@ -199,17 +181,14 @@ public sealed class PagerTagHelperTests
     [Trait("Requirement", "FR-09")]
     public void Process_AdminMode_UsesAdminPageUrls()
     {
-        // Arrange
         var (helper, output) = CreateHelper(
             2,
             5,
             admin: true,
             generatedPath: "/Admin/Books?pageNo=2");
 
-        // Act
         helper.Process(CreateContext(), output);
 
-        // Assert
         Assert.Contains("/Admin/Books?pageNo=2", output.Content.GetContent());
     }
 
@@ -217,17 +196,14 @@ public sealed class PagerTagHelperTests
     [Trait("Requirement", "FR-03")]
     public void Process_CategoryMode_UsesCatalogUrls()
     {
-        // Arrange
         var (helper, output) = CreateHelper(
             2,
             5,
             category: "fantasy",
             generatedPath: "/Catalog?pageNo=2");
 
-        // Act
         helper.Process(CreateContext(), output);
 
-        // Assert
         Assert.Contains("/Catalog?pageNo=2", output.Content.GetContent());
     }
 
@@ -235,7 +211,6 @@ public sealed class PagerTagHelperTests
     [Trait("Requirement", "FR-02")]
     public void Process_WithoutHttpContext_ThrowsInvalidOperationException()
     {
-        // Arrange
         var links = new TestLinkGenerator("/Catalog?pageNo=2");
         var accessor = new HttpContextAccessor { HttpContext = null };
         var helper = new PagerTagHelper(links, accessor)
@@ -248,7 +223,6 @@ public sealed class PagerTagHelperTests
             new TagHelperAttributeList(),
             (_, _) => Task.FromResult<TagHelperContent>(new DefaultTagHelperContent()));
 
-        // Act & Assert
         Assert.Throws<InvalidOperationException>(
             () => helper.Process(CreateContext(), output));
     }

@@ -5,10 +5,6 @@ using WEB_453502_ARESHCHANKA.Domain.Entities;
 
 namespace WEB_453502_ARESHCHANKA.Tests.TestInfrastructure;
 
-/// <summary>
-/// Изолированная SQLite-база для интеграционных тестов.
-/// Каждый экземпляр создаёт собственную in-memory БД и удаляет её при Dispose.
-/// </summary>
 public sealed class SqliteTestDatabase : IDisposable
 {
     private SqliteTestDatabase(SqliteConnection connection, AppDbContext context)

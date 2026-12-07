@@ -54,7 +54,6 @@ public sealed class AdminBooksPageTests
     [Trait("Requirement", "FR-09")]
     public async Task Index_OnGetSuccess_FillsBooksAndCategories()
     {
-        // Arrange
         var books = Substitute.For<IBookService>();
         books.GetBookListAsync(null, 1).Returns(Task.FromResult(
             ResponseData<ListModel<Book>>.Success(new ListModel<Book>
@@ -66,10 +65,8 @@ public sealed class AdminBooksPageTests
         var categories = CreateCategoryService();
         var model = WithPageContext(new IndexModel(books, categories));
 
-        // Act
         await model.OnGetAsync();
 
-        // Assert
         Assert.Single(model.Books);
         Assert.Equal(1, model.CurrentPage);
         Assert.Equal(2, model.TotalPages);
@@ -81,17 +78,14 @@ public sealed class AdminBooksPageTests
     [Trait("Requirement", "FR-09")]
     public async Task Index_OnGetFailure_SetsErrorMessage()
     {
-        // Arrange
         var books = Substitute.For<IBookService>();
         books.GetBookListAsync(null, 1).Returns(Task.FromResult(
             ResponseData<ListModel<Book>>.Error("API unavailable")));
         var categories = CreateCategoryService();
         var model = WithPageContext(new IndexModel(books, categories));
 
-        // Act
         await model.OnGetAsync();
 
-        // Assert
         Assert.Equal("API unavailable", model.ErrorMessage);
         Assert.Empty(model.Books);
     }
@@ -100,15 +94,12 @@ public sealed class AdminBooksPageTests
     [Trait("Requirement", "FR-10")]
     public async Task Create_OnGet_LoadsCategories()
     {
-        // Arrange
         var books = Substitute.For<IBookService>();
         var categories = CreateCategoryService();
         var model = WithPageContext(new CreateModel(books, categories));
 
-        // Act
         await model.OnGetAsync();
 
-        // Assert
         Assert.IsType<SelectList>(model.ViewData["CategoryId"]);
     }
 
@@ -116,16 +107,13 @@ public sealed class AdminBooksPageTests
     [Trait("Requirement", "FR-10")]
     public async Task Create_OnPostInvalidModelState_ReturnsPageAndReloadsCategories()
     {
-        // Arrange
         var books = Substitute.For<IBookService>();
         var categories = CreateCategoryService();
         var model = WithPageContext(new CreateModel(books, categories));
         model.ModelState.AddModelError("Book.Name", "required");
 
-        // Act
         var result = await model.OnPostAsync();
 
-        // Assert
         Assert.IsType<PageResult>(result);
         Assert.IsType<SelectList>(model.ViewData["CategoryId"]);
         await books.DidNotReceive().CreateBookAsync(
@@ -137,17 +125,14 @@ public sealed class AdminBooksPageTests
     [Trait("Requirement", "FR-10")]
     public async Task Create_OnPostServiceError_ReturnsPageWithModelError()
     {
-        // Arrange
         var books = Substitute.For<IBookService>();
         books.CreateBookAsync(Arg.Any<Book>(), Arg.Any<IFormFile?>())
             .Returns(Task.FromResult(ResponseData<Book>.Error("create failed")));
         var categories = CreateCategoryService();
         var model = WithPageContext(new CreateModel(books, categories));
 
-        // Act
         var result = await model.OnPostAsync();
 
-        // Assert
         Assert.IsType<PageResult>(result);
         Assert.Contains(
             model.ModelState[string.Empty]!.Errors,
@@ -158,17 +143,14 @@ public sealed class AdminBooksPageTests
     [Trait("Requirement", "FR-10")]
     public async Task Create_OnPostSuccess_RedirectsToIndex()
     {
-        // Arrange
         var books = Substitute.For<IBookService>();
         books.CreateBookAsync(Arg.Any<Book>(), Arg.Any<IFormFile?>())
             .Returns(Task.FromResult(ResponseData<Book>.Success(CreateBook())));
         var categories = CreateCategoryService();
         var model = WithPageContext(new CreateModel(books, categories));
 
-        // Act
         var result = await model.OnPostAsync();
 
-        // Assert
         var redirect = Assert.IsType<RedirectToPageResult>(result);
         Assert.Equal("./Index", redirect.PageName);
     }
@@ -177,17 +159,14 @@ public sealed class AdminBooksPageTests
     [Trait("Requirement", "FR-11")]
     public async Task Edit_OnGetExistingBook_ReturnsPageWithBook()
     {
-        // Arrange
         var books = Substitute.For<IBookService>();
         books.GetBookByIdAsync(1)
             .Returns(Task.FromResult(ResponseData<Book>.Success(CreateBook())));
         var categories = CreateCategoryService();
         var model = WithPageContext(new EditModel(books, categories));
 
-        // Act
         var result = await model.OnGetAsync(1);
 
-        // Assert
         Assert.IsType<PageResult>(result);
         Assert.Equal("1984", model.Book.Name);
         Assert.IsType<SelectList>(model.ViewData["CategoryId"]);
@@ -197,17 +176,14 @@ public sealed class AdminBooksPageTests
     [Trait("Requirement", "FR-11")]
     public async Task Edit_OnGetMissingBook_ReturnsNotFound()
     {
-        // Arrange
         var books = Substitute.For<IBookService>();
         books.GetBookByIdAsync(1)
             .Returns(Task.FromResult(ResponseData<Book>.Error("not found")));
         var categories = CreateCategoryService();
         var model = WithPageContext(new EditModel(books, categories));
 
-        // Act
         var result = await model.OnGetAsync(1);
 
-        // Assert
         Assert.IsType<NotFoundResult>(result);
     }
 
@@ -215,16 +191,13 @@ public sealed class AdminBooksPageTests
     [Trait("Requirement", "FR-11")]
     public async Task Edit_OnPostInvalidModelState_ReturnsPage()
     {
-        // Arrange
         var books = Substitute.For<IBookService>();
         var categories = CreateCategoryService();
         var model = WithPageContext(new EditModel(books, categories));
         model.ModelState.AddModelError("Book.Name", "required");
 
-        // Act
         var result = await model.OnPostAsync();
 
-        // Assert
         Assert.IsType<PageResult>(result);
         await books.DidNotReceive().UpdateBookAsync(
             Arg.Any<int>(),
@@ -236,16 +209,13 @@ public sealed class AdminBooksPageTests
     [Trait("Requirement", "FR-11")]
     public async Task Edit_OnPostSuccess_CallsServiceAndRedirects()
     {
-        // Arrange
         var books = Substitute.For<IBookService>();
         var categories = CreateCategoryService();
         var model = WithPageContext(new EditModel(books, categories));
         model.Book = CreateBook();
 
-        // Act
         var result = await model.OnPostAsync();
 
-        // Assert
         await books.Received(1).UpdateBookAsync(1, model.Book, null);
         var redirect = Assert.IsType<RedirectToPageResult>(result);
         Assert.Equal("./Index", redirect.PageName);
@@ -255,17 +225,14 @@ public sealed class AdminBooksPageTests
     [Trait("Requirement", "FR-12")]
     public async Task Delete_OnGetExistingBook_ReturnsPageWithCategoryName()
     {
-        // Arrange
         var books = Substitute.For<IBookService>();
         books.GetBookByIdAsync(1)
             .Returns(Task.FromResult(ResponseData<Book>.Success(CreateBook())));
         var categories = CreateCategoryService();
         var model = WithPageContext(new DeleteModel(books, categories));
 
-        // Act
         var result = await model.OnGetAsync(1);
 
-        // Assert
         Assert.IsType<PageResult>(result);
         Assert.Equal("Фантастика", model.CategoryName);
     }
@@ -274,17 +241,14 @@ public sealed class AdminBooksPageTests
     [Trait("Requirement", "FR-12")]
     public async Task Delete_OnGetMissingBook_ReturnsNotFound()
     {
-        // Arrange
         var books = Substitute.For<IBookService>();
         books.GetBookByIdAsync(1)
             .Returns(Task.FromResult(ResponseData<Book>.Error("not found")));
         var categories = CreateCategoryService();
         var model = WithPageContext(new DeleteModel(books, categories));
 
-        // Act
         var result = await model.OnGetAsync(1);
 
-        // Assert
         Assert.IsType<NotFoundResult>(result);
     }
 
@@ -292,15 +256,12 @@ public sealed class AdminBooksPageTests
     [Trait("Requirement", "FR-12")]
     public async Task Delete_OnPost_CallsServiceAndRedirects()
     {
-        // Arrange
         var books = Substitute.For<IBookService>();
         var categories = CreateCategoryService();
         var model = WithPageContext(new DeleteModel(books, categories));
 
-        // Act
         var result = await model.OnPostAsync(1);
 
-        // Assert
         await books.Received(1).DeleteBookAsync(1);
         var redirect = Assert.IsType<RedirectToPageResult>(result);
         Assert.Equal("./Index", redirect.PageName);
@@ -310,17 +271,14 @@ public sealed class AdminBooksPageTests
     [Trait("Requirement", "FR-05")]
     public async Task Details_OnGetExistingBook_ReturnsPageWithBookAndCategory()
     {
-        // Arrange
         var books = Substitute.For<IBookService>();
         books.GetBookByIdAsync(1)
             .Returns(Task.FromResult(ResponseData<Book>.Success(CreateBook())));
         var categories = CreateCategoryService();
         var model = WithPageContext(new DetailsModel(books, categories));
 
-        // Act
         var result = await model.OnGetAsync(1);
 
-        // Assert
         Assert.IsType<PageResult>(result);
         Assert.Equal("1984", model.Book.Name);
         Assert.Equal("Фантастика", model.CategoryName);
@@ -330,17 +288,14 @@ public sealed class AdminBooksPageTests
     [Trait("Requirement", "FR-05")]
     public async Task Details_OnGetMissingBook_ReturnsNotFound()
     {
-        // Arrange
         var books = Substitute.For<IBookService>();
         books.GetBookByIdAsync(1)
             .Returns(Task.FromResult(ResponseData<Book>.Error("not found")));
         var categories = CreateCategoryService();
         var model = WithPageContext(new DetailsModel(books, categories));
 
-        // Act
         var result = await model.OnGetAsync(1);
 
-        // Assert
         Assert.IsType<NotFoundResult>(result);
     }
 }

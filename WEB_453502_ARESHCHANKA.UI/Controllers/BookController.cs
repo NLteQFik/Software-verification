@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using WEB_453502_ARESHCHANKA.UI.Extensions;
 using WEB_453502_ARESHCHANKA.UI.Services.CategoryService;
 
 namespace WEB_453502_ARESHCHANKA.UI.Controllers
 {
+    [Authorize]
     public class BookController : Controller
     {
         private IBookService _bookService;

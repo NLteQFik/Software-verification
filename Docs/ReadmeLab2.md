@@ -1,9 +1,4 @@
-# Лабораторная работа №2. Тестирование проекта
-
-**Проект:** учебный веб-магазин книг `WEB_453502_ARESHCHANKA`.
-**Дисциплина:** «Тестирование программного обеспечения».
-**Выполнил:** студент группы WEB-453502, Арещенко.
-**Дата:** декабрь 2026.
+# Лабораторная работа №2
 
 ## 1. Цель работы
 
@@ -31,17 +26,17 @@
 | Инфраструктура тестов | SQLite in-memory, `TestServer`, HTTP-заглушки, тестовая аутентификация |
 
 Не входят в покрытие: миграции, конфигурация запуска, `DbInitializer`,
-сгенерированные Razor/OpenAPI-классы, учебные Blazor-проекты.
+сгенерированные Razor/OpenAPI-классы.
 
 ## 4. Тестовая стратегия
 
 ```text
         /\
-       /  \      E2E с Keycloak/PostgreSQL — ручная проверка (вне CI)
+       /  \      E2E с Keycloak/PostgreSQL – ручная проверка (вне CI)
       /----\
-     /      \    Интеграционные и сценарные тесты — 101
+     /      \    Интеграционные и сценарные тесты – 101
     /--------\
-   /          \  Модульные тесты — 110
+   /          \  Модульные тесты – 110
   /------------\
 ```
 
@@ -50,47 +45,47 @@
 | Модульные | 110 | xUnit, NSubstitute | Классы и методы в изоляции, ветки, границы, исключения |
 | Интеграционные | 101 | SQLite in-memory, `StubHttpMessageHandler`, `TestServer` | EF Core, HTTP-клиенты, файловая система, реальный HTTP-контур API |
 | Сценарные | 17 | `BookstoreApiHost` + SQLite | Переходы жизненного цикла книги |
-| E2E | — | Ручной чек-лист | Полный контур с Keycloak, PostgreSQL, Redis, браузером |
+| E2E | – | Ручной чек-лист | Полный контур с Keycloak, PostgreSQL, Redis, браузером |
 
 Сценарные тесты входят в число интеграционных. Итого **211 тестов**.
 
 ### 4.1. Модульные тесты
 
-- `Domain/CartTests` — добавление, дубликат, удаление, очистка, суммы, переходы
+- `Domain/CartTests` – добавление, дубликат, удаление, очистка, суммы, переходы
   Empty/Active/Empty.
-- `UI/CartControllerTests`, `UI/SessionCartTests` — корзина и сессия.
-- `UI/BookControllerAdditionalTests`, `BookControllerTests` — каталог, AJAX,
+- `UI/CartControllerTests`, `UI/SessionCartTests` – корзина и сессия.
+- `UI/BookControllerAdditionalTests`, `BookControllerTests` – каталог, AJAX,
   пагинация, ошибки.
-- `UI/AdminBooksPageTests` — Index/Create/Edit/Delete/Details.
-- `UI/AccountControllerTests`, `UI/KeycloakTokenAccessorTests` — регистрация,
+- `UI/AdminBooksPageTests` – Index/Create/Edit/Delete/Details.
+- `UI/AccountControllerTests`, `UI/KeycloakTokenAccessorTests` – регистрация,
   вход/выход, токены.
 - `UI/PagerTagHelperTests`, `UI/RequestLoggingMiddlewareTests`,
   `UI/HttpExtensionsTests`, `UI/HomeControllerTests`,
-  `UI/CartViewComponentTests` — вспомогательные компоненты UI.
-- `UI/MemoryServicesTests` — учебные memory-сервисы.
-- `API/ImageFileValidatorTests` — проверка расширений и MIME.
-- `API/MapIEndpointsExtensionsTests` — регистрация endpoint-ов.
+  `UI/CartViewComponentTests` – вспомогательные компоненты UI.
+- `UI/MemoryServicesTests` – учебные memory-сервисы.
+- `API/ImageFileValidatorTests` – проверка расширений и MIME.
+- `API/MapIEndpointsExtensionsTests` – регистрация endpoint-ов.
 
 ### 4.2. Интеграционные тесты
 
-- `API/GetAllBooksTests` — пагинация, фильтр, `pageSize` 1..20, пустая БД,
+- `API/GetAllBooksTests` – пагинация, фильтр, `pageSize` 1..20, пустая БД,
   неизвестная категория, выход за границы.
-- `API/AddNewBookTests` — создание, валидация, JSON, категория, изображение,
+- `API/AddNewBookTests` – создание, валидация, JSON, категория, изображение,
   MediatR.
-- `GetListOfBooksHandlerTests` — MediatR-обработчик на SQLite.
-- `API/CategoriesControllerTests` — CRUD категорий, `404`, несовпадение Id,
+- `GetListOfBooksHandlerTests` – MediatR-обработчик на SQLite.
+- `API/CategoriesControllerTests` – CRUD категорий, `404`, несовпадение Id,
   каскадное удаление (ISSUE-003).
-- `UI/ApiBookServiceTests`, `UI/ApiCategoryServiceTests` — HTTP-заглушки:
+- `UI/ApiBookServiceTests`, `UI/ApiCategoryServiceTests` – HTTP-заглушки:
   URL, метод, JSON, ошибки статусов, сеть, CRUD, multipart.
-- `UI/KeycloakTokenAccessorTests` — HTTP-заглушка Keycloak.
-- `UI/LocalFileServiceTests`, `API/ImageUseCaseTests` — файловая система.
-- `API/ApiBookLifecycleTests` — сценарные тесты жизненного цикла.
+- `UI/KeycloakTokenAccessorTests` – HTTP-заглушка Keycloak.
+- `UI/LocalFileServiceTests`, `API/ImageUseCaseTests` – файловая система.
+- `API/ApiBookLifecycleTests` – сценарные тесты жизненного цикла.
 
 ## 5. Соблюдение требований к тестам
 
 | Требование | Как выполнено |
 |---|---|
-| Arrange–Act–Assert | Каждый тест разделён комментариями `// Arrange`, `// Act`, `// Assert`. |
+| Arrange–Act–Assert | Каждый тест структурно разделён на блоки Arrange, Act и Assert. |
 | Понятные имена | `Method_Scenario_ExpectedResult`, например `Handler_PageSizeOutOfRange_IsClamped`. |
 | Параметризованные тесты | `[Theory]` + `[InlineData]`: размеры страниц, поля книги, расширения файлов, HTTP-заголовки, количество товаров. |
 | Негативные тесты | Невалидный JSON, пустые поля, несуществующая категория/книга, неподходящий файл, `401`, `403`, отсутствие сессии/HttpContext. |
@@ -139,11 +134,11 @@ dotnet test WEB_453502_ARESHCHANKA.Tests\WEB_453502_ARESHCHANKA.Tests.csproj `
 | UI | 99,26 % строк |
 
 Исключены: миграции, `Program.cs`, конфигурационные POCO/DI, `DbInitializer`,
-сгенерированные Razor/OpenAPI-классы, Blazor, тестовый проект. Правила —
-в [`../../coverlet.runsettings`](../coverlet.runsettings).
+сгенерированные Razor/OpenAPI-классы, тестовый проект. Правила –
+в [`coverlet.runsettings`](../coverlet.runsettings).
 
-Подробный отчёт и трассировка — в
-[`../Testing/Testing.md`](Testing.md).
+Подробный отчёт и трассировка – в
+[`Materials/Testing.md`](Materials/Testing.md).
 
 ## 8. Трассировка к требованиям
 
@@ -192,7 +187,9 @@ dotnet test WEB_453502_ARESHCHANKA.Tests\WEB_453502_ARESHCHANKA.Tests.csproj `
   --settings coverlet.runsettings --collect:"XPlat Code Coverage"
 ```
 
-Отчёт Coverlet появится в `TestResults/<guid>/coverage.cobertura.xml`.
+Готовый отчёт Coverlet сохранён в
+[`Materials/Evidence/Lab2/coverage.cobertura.xml`](Materials/Evidence/Lab2/coverage.cobertura.xml),
+сводка – в [`Materials/Evidence/Lab2/coverage-summary.md`](Materials/Evidence/Lab2/coverage-summary.md).
 
 ## 11. Ограничения
 
@@ -206,16 +203,16 @@ dotnet test WEB_453502_ARESHCHANKA.Tests\WEB_453502_ARESHCHANKA.Tests.csproj `
 ## 12. Выводы
 
 - Написано 211 тестов: 110 модульных, 101 интеграционный, 17 сценарных.
-- Покрытие строк — 97,34 %, ветвей — 85,18 %, что выше требуемых 70 %.
+- Покрытие строк – 97,34 %, ветвей – 85,18 %, что выше требуемых 70 %.
 - Сценарные тесты покрывают переходы T1–T9 жизненного цикла книги.
 - Тесты независимы, используют AAA, параметризацию, негативные сценарии, моки
   и HTTP-заглушки.
 - Выявленные ранее дефекты подтверждены тестами и зарегистрированы в
-  [`../../ISSUES.md`](../ISSUES.md).
+  [`ISSUES.md`](../ISSUES.md).
 
 ## 13. Документы
 
-- [`README.md`](../README.md) — описание проекта.
-- [`../Testing/Testing.md`](Testing.md) — полная стратегия и отчёт.
-- [`../Testing/Requirements.md`](Requirements.md) — требования.
-- [`../Testing/StateDiagram.md`](StateDiagram.md) — жизненный цикл.
+- [`README.md`](../README.md) – описание проекта.
+- [`Materials/Testing.md`](Materials/Testing.md) – полная стратегия и отчёт.
+- [`Materials/Requirements.md`](Materials/Requirements.md) – требования.
+- [`Materials/StateDiagram.md`](Materials/StateDiagram.md) – жизненный цикл.
