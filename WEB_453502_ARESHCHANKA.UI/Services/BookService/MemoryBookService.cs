@@ -12,7 +12,7 @@ namespace WEB_453502_ARESHCHANKA.UI.Services.BookService
         {
             _categories = categoryService.GetCategoryListAsync()
                                                     .Result
-                                                    .Data 
+                                                    .Data
                                                     ?? new List<Category>();
 
             _itemsPerPage = config.GetValue<int>("ItemsPerPage", 3);

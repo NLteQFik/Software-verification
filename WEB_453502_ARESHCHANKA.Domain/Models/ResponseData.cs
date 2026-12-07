@@ -13,7 +13,7 @@ namespace WEB_453502_ARESHCHANKA.Domain.Models
         public string? ErrorMessage { get; set; }
 
         public static ResponseData<T> Success(T data)
-            => new () { Data = data };
+            => new() { Data = data };
 
         public static ResponseData<T> Error(string message, T? data = default)
             => new()
