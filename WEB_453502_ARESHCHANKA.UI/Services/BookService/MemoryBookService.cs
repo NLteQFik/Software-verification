@@ -4,7 +4,7 @@ namespace WEB_453502_ARESHCHANKA.UI.Services.BookService
 {
     public class MemoryBookService : IBookService
     {
-        private List<Book> _books;
+        private List<Book> _books = new();
         private List<Category> _categories;
         private int _itemsPerPage;
 
